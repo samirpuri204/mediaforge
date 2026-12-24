@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowRight, ClipboardPaste, Link2, Loader2, X } from "lucide-react";
+import { ClipboardPaste, Link2, Loader2, X } from "lucide-react";
 
 export interface SampleLink {
   label: string;
@@ -44,12 +44,12 @@ export function UrlBar({ url, onUrlChange, onSubmit, analyzing, error, disabled,
           e.preventDefault();
           onSubmit();
         }}
-        className={`glass relative rounded-[1.5rem] p-2 transition-shadow duration-300 focus-within:shadow-[0_30px_90px_-30px_color-mix(in_srgb,var(--ember)_45%,transparent)] ${error ? "shake" : ""}`}
+        className={`glass relative rounded-[1.5rem] p-2 transition-shadow duration-300 focus-within:shadow-[0_30px_90px_-30px_color-mix(in_srgb,var(--accent)_45%,transparent)] ${error ? "shake" : ""}`}
         noValidate
       >
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3">
-            <Link2 className="h-5 w-5 shrink-0 text-ember" strokeWidth={1.9} aria-hidden="true" />
+            <Link2 className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
             <input
               ref={inputRef}
               type="url"
@@ -100,10 +100,7 @@ export function UrlBar({ url, onUrlChange, onSubmit, analyzing, error, disabled,
                 Reading link…
               </>
             ) : (
-              <>
-                Analyze link
-                <ArrowRight className="h-4 w-4" />
-              </>
+              "Analyze link"
             )}
           </button>
         </div>
@@ -121,7 +118,7 @@ export function UrlBar({ url, onUrlChange, onSubmit, analyzing, error, disabled,
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-        <span className="mr-1 text-[0.74rem] uppercase tracking-[0.16em] text-faint">Try</span>
+        <span className="mr-1 text-[0.8rem] font-medium text-faint">Try a sample</span>
         {samples.map((sample) => (
           <button
             key={sample.url}

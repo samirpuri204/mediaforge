@@ -45,7 +45,7 @@ export function JobTray({ jobs, activeJobId, onOpen }: Props) {
             <div
               key={job.id}
               className={`flex items-center gap-3 rounded-2xl border bg-card px-3.5 py-3 backdrop-blur transition ${
-                active ? "border-ember/60" : "border-line hover:border-line-strong"
+                active ? "border-accent/60" : "border-line hover:border-line-strong"
               }`}
             >
               <span
@@ -54,7 +54,7 @@ export function JobTray({ jobs, activeJobId, onOpen }: Props) {
                     ? "border-teal/40 bg-teal/10 text-teal"
                     : job.status === "failed" || job.status === "canceled" || job.status === "expired"
                       ? "border-danger/30 bg-danger/10 text-danger"
-                      : "border-ember/40 bg-ember/10 text-ember"
+                      : "border-accent/40 bg-accent/10 text-accent"
                 }`}
               >
                 {job.status === "completed" ? (
@@ -79,7 +79,7 @@ export function JobTray({ jobs, activeJobId, onOpen }: Props) {
                       className="block h-full rounded-full transition-[width] duration-700"
                       style={{
                         width: `${Math.max(job.status === "converting" ? (job.progress.ffmpegPercent ?? 0) : job.progress.percent, 3)}%`,
-                        background: "linear-gradient(90deg, var(--ember), var(--amber))",
+                        background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
                       }}
                     />
                   </span>
@@ -92,7 +92,7 @@ export function JobTray({ jobs, activeJobId, onOpen }: Props) {
                   download={job.result.filename}
                   rel="noopener"
                   aria-label={`Save ${job.result.filename}`}
-                  className="focus-ring grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition hover:border-ember/50 hover:text-ember"
+                  className="focus-ring grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition hover:border-accent/50 hover:text-accent"
                 >
                   <Download className="h-3.5 w-3.5" />
                 </a>

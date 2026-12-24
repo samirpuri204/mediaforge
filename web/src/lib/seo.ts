@@ -1,0 +1,79 @@
+import { absoluteUrl, SITE_NAME, SITE_URL } from "./site";
+
+type JsonLdNode = Record<string, unknown>;
+
+export function websiteJsonLd(): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    inLanguage: "en",
+    description: "A self-serve media studio: analyze a link, pick a format, convert with FFmpeg and download.",
+  };
+}
+
+export function webAppJsonLd(opts: { path?: string; name?: string; description?: string; featureList?: string[] } = {}): JsonLdNode {
+  const path = opts.path ?? "/";
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: opts.name ?? SITE_NAME,
+    url: absoluteUrl(path),
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      opts.description ??
+      "Download and convert media from YouTube, Instagram, Facebook, TikTok and 13 more sites with yt-dlp and FFmpeg. No accounts, no cookies.",
+    featureList: opts.featureList ?? [
+      "Paste a public link and inspect every available format",
+      "Download Instagram Reels and Facebook videos anonymously",
+      "Convert video and audio with FFmpeg",
+      "Live progress, speed and ETA",
+      "Temporary files deleted automatically",
+    ],
+  };
+}
+
+export function faqJsonLd(items: { q: string; a: string }[]): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+export function howToJsonLd(opts: { name: string; steps: { title: string; body: string }[]; path?: string }): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: opts.name,
+    step: opts.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.title,
+      text: step.body,
+      url: `${SITE_URL}${opts.path ?? "/"}#studio`,
+    })),
+  };
+}
+
+export function breadcrumbJsonLd(crumbs: { name: string; path: string }[]): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: absoluteUrl(crumb.path),
+    })),
+  };
+}

@@ -40,6 +40,23 @@ export const PLATFORMS: Platform[] = [
   },
   { id: 'dailymotion', label: 'Dailymotion', hosts: ['dailymotion.com', 'dai.ly'] },
   { id: 'tiktok', label: 'TikTok', hosts: ['tiktok.com'] },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    hosts: ['instagram.com', 'instagr.am'],
+    embed: (url) => {
+      const m = url.pathname.match(/^\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]{5,})/);
+      if (!m) return null;
+      const kind = url.pathname.startsWith('/p/') ? 'p' : 'reel';
+      return `https://www.instagram.com/${kind}/${m[1]}/embed/`;
+    },
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    hosts: ['facebook.com', 'fb.watch', 'fb.com'],
+    embed: (url) => `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.toString())}&show_text=false`,
+  },
   { id: 'twitch', label: 'Twitch', hosts: ['twitch.tv'] },
   { id: 'bandcamp', label: 'Bandcamp', hosts: ['bandcamp.com'] },
   { id: 'archive', label: 'Internet Archive', hosts: ['archive.org'] },

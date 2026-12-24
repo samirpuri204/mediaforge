@@ -10,6 +10,11 @@ export const SUPPORTED_HOSTS = [
   "dailymotion.com",
   "dai.ly",
   "tiktok.com",
+  "instagram.com",
+  "instagr.am",
+  "facebook.com",
+  "fb.watch",
+  "fb.com",
   "twitch.tv",
   "bandcamp.com",
   "archive.org",
@@ -58,7 +63,7 @@ export function validateMediaUrl(raw: string, extraHosts: string[] = []): UrlVal
   if (!supported.some((h) => hostMatches(host, h))) {
     return {
       ok: false,
-      message: "That site isn’t supported yet. Try YouTube, SoundCloud, Vimeo, TikTok, Twitch or Internet Archive.",
+      message: "That site isn’t supported yet. Try YouTube, Instagram, Facebook, TikTok, SoundCloud, Vimeo or Internet Archive.",
     };
   }
   return { ok: true, url: url.toString(), host };

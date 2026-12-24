@@ -58,13 +58,13 @@ function OptionRow({
         overLimit
           ? "cursor-not-allowed border-line bg-surface/20 opacity-55"
           : selected
-            ? "border-ember/70 bg-ember/[0.07] shadow-[0_10px_30px_-16px_color-mix(in_srgb,var(--ember)_70%,transparent)]"
+            ? "border-accent/70 bg-accent/[0.07] shadow-[0_10px_30px_-16px_color-mix(in_srgb,var(--accent)_70%,transparent)]"
             : "border-line bg-surface/35 hover:border-line-strong hover:bg-surface/70"
       }`}
     >
       <span
         className={`grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border transition ${
-          selected ? "border-ember bg-ember text-[#1b0c05]" : "border-line-strong text-transparent"
+          selected ? "border-accent bg-accent text-[#1b0c05]" : "border-line-strong text-transparent"
         }`}
       >
         <Check className="h-3 w-3" strokeWidth={3} />
@@ -72,7 +72,7 @@ function OptionRow({
 
       <span
         className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition ${
-          selected ? "border-ember/40 bg-ember/10 text-ember" : "border-line bg-surface text-muted group-hover:text-ink"
+          selected ? "border-accent/40 bg-accent/10 text-accent" : "border-line bg-surface text-muted group-hover:text-ink"
         }`}
       >
         {icon}
@@ -183,7 +183,7 @@ export function FormatPicker({ analysis, tab, onTab, optionId, onOption, atteste
     <section className="glass pop-in flex flex-col rounded-[1.6rem] p-5 sm:p-6" aria-label="Format selection">
       {!analysis.downloadable ? (
         <div className="flex flex-1 flex-col items-start gap-3 rounded-2xl border border-line bg-surface/40 p-6">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[color-mix(in_srgb,var(--amber)_18%,transparent)] text-amber">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[color-mix(in_srgb,var(--accent-2)_18%,transparent)] text-accent-2">
             <ShieldAlert className="h-5 w-5" />
           </span>
           <h3 className="text-lg font-semibold tracking-[-0.01em]">

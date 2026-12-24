@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mediaforge-pied.vercel.app").replace(/\/$/, "");
+  const lastModified = new Date();
   return [
-    { url: `${base}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/`, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/instagram-reels-downloader`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/facebook-video-downloader`, lastModified, changeFrequency: "monthly", priority: 0.9 },
   ];
 }

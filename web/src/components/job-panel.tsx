@@ -50,7 +50,7 @@ export function JobPanel({ job, now, onCancel, onReset, onDismiss }: Props) {
                 ? "border-teal/40 bg-teal/10 text-teal"
                 : job.status === "failed" || job.status === "canceled" || job.status === "expired"
                   ? "border-danger/30 bg-danger/10 text-danger"
-                  : "border-ember/40 bg-ember/10 text-ember"
+                  : "border-accent/40 bg-accent/10 text-accent"
             }`}
           >
             {job.status === "completed" ? (
@@ -111,7 +111,7 @@ export function JobPanel({ job, now, onCancel, onReset, onDismiss }: Props) {
           >
             <div
               className="relative h-full overflow-hidden rounded-full transition-[width] duration-700 ease-out"
-              style={{ width: `${Math.max(stagePercent, job.status === "queued" ? 3 : 0)}%`, background: "linear-gradient(90deg, var(--ember), var(--amber))" }}
+              style={{ width: `${Math.max(stagePercent, job.status === "queued" ? 3 : 0)}%`, background: "linear-gradient(90deg, var(--accent), var(--accent-2))" }}
             >
               <span className="shimmer absolute inset-0 block" />
             </div>
@@ -142,7 +142,7 @@ export function JobPanel({ job, now, onCancel, onReset, onDismiss }: Props) {
                       index < activeStep
                         ? "border-teal bg-teal text-white"
                         : index === activeStep
-                          ? "border-ember text-ember"
+                          ? "border-accent text-accent"
                           : "border-line text-faint"
                     }`}
                   >

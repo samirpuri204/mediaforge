@@ -58,6 +58,8 @@ export const PLATFORM_META: Record<string, { label: string; color: string }> = {
   vimeo: { label: "Vimeo", color: "#1AB7EA" },
   dailymotion: { label: "Dailymotion", color: "#0A66FF" },
   tiktok: { label: "TikTok", color: "#25F4EE" },
+  instagram: { label: "Instagram", color: "#E1306C" },
+  facebook: { label: "Facebook", color: "#1877F2" },
   twitch: { label: "Twitch", color: "#9146FF" },
   bandcamp: { label: "Bandcamp", color: "#629AA9" },
   archive: { label: "Internet Archive", color: "#8A8F98" },

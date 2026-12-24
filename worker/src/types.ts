@@ -86,6 +86,8 @@ export interface ServerOption {
 export interface ServerAnalysis {
   id: string;
   url: string;
+  /** Resolved direct media URL when a fallback resolver supplied one (e.g. Instagram via ScrapeCreators). */
+  downloadUrl?: string;
   platformId: string;
   title: string;
   uploader: string | null;

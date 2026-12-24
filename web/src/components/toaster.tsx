@@ -20,7 +20,7 @@ const ICONS = {
 const ACCENTS: Record<ToastKind, string> = {
   success: "var(--teal)",
   error: "var(--danger)",
-  info: "var(--ember)",
+  info: "var(--accent)",
 };
 
 export function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: string) => void }) {

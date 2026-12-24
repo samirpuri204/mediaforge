@@ -10,7 +10,7 @@ import { assertSafeUrl, normalizeUrl } from './urlGuard.js';
 import { ATTESTATION_VERSION } from './policy.js';
 import { analysisStore } from './analysisStore.js';
 import { jobManager } from './jobs.js';
-import { buildAnalysis, enrichWithFfprobe, extractInfo } from './ytdlp.js';
+import { buildAnalysis, enrichWithFfprobe, extractInfoWithFallback } from './ytdlp.js';
 import type { AnalysisDTO } from './types.js';
 import { runProcess } from './process.js';
 import { toolEnv } from './ytdlp.js';
@@ -144,7 +144,7 @@ app.post(
       analysisByUrl.delete(normalized);
     }
 
-    const info = await extractInfo(normalized, config.analyzeTimeoutMs);
+    const info = await extractInfoWithFallback(normalized, platform, config.analyzeTimeoutMs);
     await enrichWithFfprobe(info, normalized, Math.min(15_000, config.analyzeTimeoutMs));
     const built = buildAnalysis(info, normalized, platform);
     analysisStore.put(built.record);

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fsp from 'node:fs/promises';
 import { config, maxFilesizeBytes } from './config.js';
 import { AppError } from './errors.js';
+import { resolveInstagramPost } from './instagramFallback.js';
 import { ATTESTATION_TEXT, ATTESTATION_VERSION, GENERAL_NOTICES, YOUTUBE_NOTICE } from './policy.js';
 import { runProcess } from './process.js';
 import type { Platform } from './platforms.js';
@@ -53,6 +54,33 @@ export function mapYtDlpError(stderr: string): AppError {
 
   if (has('drm')) {
     return new AppError('DRM_PROTECTED', 422, 'This media is DRM-protected. MediaForge does not remove or bypass DRM.');
+  }
+  if (has('rate-limit reached', 'rate limit reached', 'please wait a few minutes before you try again', 'too many requests')) {
+    return new AppError(
+      'RATE_LIMITED_UPSTREAM',
+      429,
+      'The platform is temporarily rate-limiting this server.',
+      'Instagram and Facebook throttle logged-out traffic after a burst of requests. Wait a few minutes, then try the link again.',
+    );
+  }
+  if (
+    has(
+      'requested content is not available',
+      'restricted to logged-in users',
+      'you must log in',
+      'login is required',
+      'only available to registered users',
+      'checkpoint required',
+      'checkpoint_required',
+      'empty media response',
+    )
+  ) {
+    return new AppError(
+      'LOGIN_REQUIRED',
+      422,
+      'This post needs a signed-in session, so it cannot be fetched anonymously.',
+      'MediaForge never uses accounts or cookies. Public posts work without one — private, age-gated and follower-only posts are refused.',
+    );
   }
   if (has('sign in to confirm', 'not a bot', 'confirm you’re not a bot', 'confirm you\'re not a bot')) {
     return new AppError(
@@ -121,6 +149,22 @@ export async function extractInfo(url: string, timeoutMs: number): Promise<RawIn
     return JSON.parse(result.stdout) as RawInfo;
   } catch {
     throw new AppError('LOOKUP_FAILED', 502, 'The media information could not be read.');
+  }
+}
+
+/**
+ * yt-dlp is the primary extractor everywhere. For Instagram, if anonymous
+ * extraction is throttled and a ScrapeCreators key is configured, retry once
+ * through that free-tier API and map its answer into yt-dlp's shape.
+ */
+export async function extractInfoWithFallback(url: string, platform: Platform, timeoutMs: number): Promise<RawInfo> {
+  try {
+    return await extractInfo(url, timeoutMs);
+  } catch (err) {
+    if (platform.id !== 'instagram' || !config.scrapeCreatorsApiKey) throw err;
+    const fallback = await resolveInstagramPost(url, Math.min(15_000, timeoutMs));
+    if (!fallback) throw err;
+    return fallback;
   }
 }
 
@@ -203,11 +247,66 @@ function sanitizeShort(text: string, max = 200): string {
 const VIDEO_EXTS = new Set(['mp4', 'webm', 'mkv', 'mov', 'm4v', 'avi', '3gp', 'ts']);
 
 /**
+ * Instagram and Facebook expose segmented streams without a duration in their
+ * metadata. Probe the best stream once with ffprobe so duration (and therefore
+ * size estimates) is real rather than unknown.
+ */
+async function probeStreamMeta(info: RawInfo, formats: RawFormat[], timeoutMs: number): Promise<void> {
+  const hasDuration = typeof info.duration === 'number' && info.duration > 0;
+  const candidates = formats.filter((f) => typeof f?.url === 'string' && /^https?:\/\//i.test(f.url));
+  if (candidates.length === 0) return;
+  const best = [...candidates].sort((a, b) => (Number(b.height) || 0) - (Number(a.height) || 0))[0];
+  const bestHasHeight = typeof best.height === 'number' && best.height > 0;
+  if (hasDuration && bestHasHeight) return;
+
+  let dir = config.tmpRoot;
+  try {
+    await fsp.mkdir(dir, { recursive: true });
+  } catch {
+    /* ignore */
+  }
+  const result = await runProcess(
+    config.ffprobePath,
+    ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', '-rw_timeout', '8000000', '-i', String(best.url)],
+    { cwd: dir, env: toolEnv(dir), timeoutMs: Math.min(8_000, timeoutMs), maxCaptureBytes: 1024 * 1024 },
+  );
+  if (result.code !== 0 || !result.stdout) return;
+  let probed: RawInfo;
+  try {
+    probed = JSON.parse(result.stdout) as RawInfo;
+  } catch {
+    return;
+  }
+  const streams: RawInfo[] = Array.isArray(probed.streams) ? probed.streams : [];
+  const v = streams.find((s) => s.codec_type === 'video');
+  const fmt = (probed.format ?? {}) as RawInfo;
+  const duration = Number.parseFloat(String(fmt.duration ?? ''));
+  const size = Number.parseFloat(String(fmt.size ?? ''));
+
+  if (!hasDuration && Number.isFinite(duration) && duration > 0) info.duration = duration;
+  if (v) {
+    if (!bestHasHeight && typeof v.height === 'number' && v.height > 0) best.height = v.height;
+    if (!bestHasHeight && typeof v.width === 'number' && v.width > 0) best.width = v.width;
+    if (typeof best.vcodec !== 'string' || best.vcodec === 'unknown') {
+      if (v.codec_name && v.codec_name !== 'none') best.vcodec = String(v.codec_name);
+    }
+    if (typeof best.acodec !== 'string' || best.acodec === 'unknown') {
+      const a = streams.find((s) => s.codec_type === 'audio');
+      if (a?.codec_name && a.codec_name !== 'none') best.acodec = String(a.codec_name);
+    }
+  }
+  if (!best.filesize && Number.isFinite(size) && size > 0) best.filesize = Math.round(size);
+  if (!info.width && typeof best.width === 'number') info.width = best.width;
+  if (!info.height && typeof best.height === 'number') info.height = best.height;
+}
+
+/**
  * Direct media links (single-file URLs) give yt-dlp no container metadata.
  * Probe them with ffprobe so duration, dimensions, codecs and size are accurate.
  */
 export async function enrichWithFfprobe(info: RawInfo, url: string, timeoutMs: number): Promise<void> {
   const formats: RawFormat[] = Array.isArray(info.formats) ? info.formats : [];
+  if (formats.length > 0) await probeStreamMeta(info, formats, timeoutMs);
   if (formats.length > 1) return;
   const first = formats[0];
   const knownVideo = first && typeof first.height === 'number' && first.height > 0;
@@ -423,7 +522,7 @@ export function buildAnalysis(info: RawInfo, url: string, platform: Platform): B
           id,
           kind: 'video',
           label,
-          selector: String(p.format_id),
+          selector: typeof info.__directVideoUrl === 'string' ? 'best' : String(p.format_id),
           mergeFormat: null,
           targetExt: (String(p.ext ?? 'mp4') as ServerOption['targetExt']),
           convert: false,
@@ -637,6 +736,7 @@ export function buildAnalysis(info: RawInfo, url: string, platform: Platform): B
   const record: ServerAnalysis = {
     id: analysisId,
     url,
+    ...(typeof info.__directVideoUrl === 'string' ? { downloadUrl: info.__directVideoUrl } : {}),
     platformId: platform.id,
     title,
     uploader,

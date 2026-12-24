@@ -55,6 +55,12 @@ export const config = {
   analyzeTimeoutMs: envInt('ANALYZE_TIMEOUT_MS', 35_000),
   ffmpegTimeoutMs: envInt('FFMPEG_TIMEOUT_MS', 10 * 60 * 1000),
 
+  /**
+   * Optional free-tier Instagram fallback (ScrapeCreators). Empty = disabled;
+   * yt-dlp's own Instagram extractor remains the primary route either way.
+   */
+  scrapeCreatorsApiKey: process.env.SCRAPECREATORS_API_KEY ?? '',
+
   /** Local testing only. Never enable in production. */
   allowPrivateHosts: envBool('ALLOW_PRIVATE_HOSTS', false),
   extraHosts: envList('ALLOWED_EXTRA_HOSTS'),

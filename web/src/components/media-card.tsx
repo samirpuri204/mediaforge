@@ -36,11 +36,11 @@ export function MediaCard({ analysis }: { analysis: Analysis }) {
             className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035]"
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,color-mix(in_srgb,var(--ember)_28%,transparent),transparent_60%)]">
+          <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,color-mix(in_srgb,var(--accent)_28%,transparent),transparent_60%)]">
             {analysis.platform.id === "soundcloud" || analysis.video.length === 0 ? (
-              <Music2 className="h-12 w-12 text-ember/70" />
+              <Music2 className="h-12 w-12 text-accent/70" />
             ) : (
-              <Play className="h-12 w-12 text-ember/70" />
+              <Play className="h-12 w-12 text-accent/70" />
             )}
           </div>
         )}
@@ -87,7 +87,7 @@ export function MediaCard({ analysis }: { analysis: Analysis }) {
           <h2 className="text-balance text-[1.06rem] font-semibold leading-snug tracking-[-0.01em] sm:text-[1.15rem]">{analysis.title}</h2>
           <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.82rem] text-muted">
             <span className="inline-flex items-center gap-2">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-[linear-gradient(135deg,var(--ember),var(--amber))] text-[0.6rem] font-bold text-[#1b0c05]">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-[linear-gradient(135deg,var(--accent),var(--accent-2))] text-[0.6rem] font-bold text-[#1b0c05]">
                 {initials(analysis.uploader)}
               </span>
               <span className="font-medium text-ink/85">{analysis.uploader ?? "Unknown creator"}</span>
@@ -122,7 +122,7 @@ export function MediaCard({ analysis }: { analysis: Analysis }) {
           <ul className="mt-3 space-y-2 text-[0.78rem] leading-relaxed text-muted">
             {analysis.policy.notices.map((notice) => (
               <li key={notice} className="flex gap-2">
-                <span className="mt-[0.42rem] h-1 w-1 shrink-0 rounded-full bg-ember" />
+                <span className="mt-[0.42rem] h-1 w-1 shrink-0 rounded-full bg-accent" />
                 {notice}
               </li>
             ))}

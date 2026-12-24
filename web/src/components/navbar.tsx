@@ -9,7 +9,19 @@ interface HealthState {
   busy?: boolean;
 }
 
-export function Navbar() {
+export interface NavLink {
+  href: string;
+  label: string;
+}
+
+const DEFAULT_LINKS: NavLink[] = [
+  { href: "/#studio", label: "Studio" },
+  { href: "/#platforms", label: "Platforms" },
+  { href: "/#how", label: "How it works" },
+  { href: "/#faq", label: "FAQ" },
+];
+
+export function Navbar({ links = DEFAULT_LINKS }: { links?: NavLink[] }) {
   const [health, setHealth] = useState<HealthState | null>(null);
 
   useEffect(() => {
@@ -32,7 +44,7 @@ export function Navbar() {
   }, []);
 
   const label = health === null ? "Checking engine" : health.online ? (health.busy ? "Engine busy" : "Engine online") : "Engine offline";
-  const tone = health === null ? "var(--faint)" : health.online ? "var(--teal)" : "var(--amber)";
+  const tone = health === null ? "var(--faint)" : health.online ? "var(--teal)" : "var(--accent-2)";
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-bg/70 backdrop-blur-xl">
@@ -43,11 +55,7 @@ export function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-          {[
-            { href: "#studio", label: "Studio" },
-            { href: "#how", label: "How it works" },
-            { href: "#faq", label: "FAQ" },
-          ].map((item) => (
+          {links.map((item) => (
             <a
               key={item.href}
               href={item.href}

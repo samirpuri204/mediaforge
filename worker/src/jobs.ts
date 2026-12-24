@@ -145,7 +145,7 @@ class JobManager {
       label: option.label,
       ext: option.targetExt,
       option,
-      url: analysis.url,
+      url: analysis.downloadUrl ?? analysis.url,
       attestedAt,
       progress: emptyProgress(),
       dir: path.join(config.tmpRoot, 'jobs', id),

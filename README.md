@@ -55,6 +55,8 @@ mediaforge/
 ## Features
 
 - **Analyze** any supported URL with yt-dlp, normalised into video / audio / conversion options with real or estimated sizes.
+- **Instagram Reels & Facebook videos**: public reels, video posts and IGTV on Instagram (up to 1920p on typical vertical reels) and public Watch clips/reels on Facebook resolve through yt-dlp's built-in extractors — no account, API key or cookies. When Instagram throttles anonymous traffic, an optional free-tier [ScrapeCreators](https://scrapecreators.com/) key takes over as a fallback.
+- **SEO**: per-page metadata and canonicals, Open Graph/Twitter cards with a generated OG image, JSON-LD (WebSite, WebApplication, FAQPage, HowTo, BreadcrumbList), sitemap and dedicated `/instagram-reels-downloader` and `/facebook-video-downloader` landing pages.
 - **Convert** to MP3 (320/192/128), M4A, WAV, FLAC, MP4 (1080/720/480, H.264+AAC), WebM (VP9+Opus) and GIF via FFmpeg.
 - **Async jobs** with IDs, queue position, stage (queued → downloading → converting → done), percent, bytes, speed, ETA and cancel.
 - **Temporary storage** per job with automatic deletion (`JOB_TTL_MS`, default 15 min), startup sweep for orphans, and immediate delete for finished files.
@@ -64,7 +66,9 @@ mediaforge/
 
 ### Supported platforms (allow-list)
 
-YouTube, SoundCloud, Vimeo, Dailymotion, TikTok, Twitch, Bandcamp, Internet Archive, Mixcloud, Rumble, Odysee, Streamable, TED, Reddit (incl. v.redd.it), Imgur. Extend with `ALLOWED_EXTRA_HOSTS`.
+YouTube, Instagram (instagram.com / instagr.am: `/reel/`, `/p/`, `/tv/`), Facebook (facebook.com, fb.watch, fb.com: Watch, page videos, reels), SoundCloud, Vimeo, Dailymotion, TikTok, Twitch, Bandcamp, Internet Archive, Mixcloud, Rumble, Odysee, Streamable, TED, Reddit (incl. v.redd.it), Imgur. Extend with `ALLOWED_EXTRA_HOSTS`.
+
+Instagram and Facebook use yt-dlp's own extractors (`Instagram`, `facebook`, `facebook:reel`) and need no credentials. Private, follower-only, age-gated and login-walled posts are refused by design. For Instagram, an optional `SCRAPECREATORS_API_KEY` (free tier: 100 credits, no card) enables a direct-URL fallback when anonymous extraction is rate-limited.
 
 ---
 
@@ -140,6 +144,7 @@ See [`.env.example`](.env.example) for the full annotated list.
 | `MAX_MEDIA_DURATION_SEC` | worker | 3600 | Refuses longer media at analysis |
 | `JOB_TIMEOUT_MS` | worker | 600000 | Hard kill (process group) |
 | `ALLOWED_EXTRA_HOSTS` | worker | — | Comma-separated extra allow-listed hosts |
+| `SCRAPECREATORS_API_KEY` | worker | — | Optional Instagram fallback (ScrapeCreators free tier) used only when yt-dlp is throttled |
 | `ALLOW_PRIVATE_HOSTS` | worker | false | **Dev only** — allows loopback/private targets |
 | `NEXT_PUBLIC_SITE_URL` | web | — | Canonical URL for metadata |
 

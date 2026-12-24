@@ -103,7 +103,7 @@ export async function assertSafeUrl(rawInput: string): Promise<SafeTarget> {
       'UNSUPPORTED_HOST',
       400,
       'This website is not on the supported platform list.',
-      'Supported: YouTube, SoundCloud, Vimeo, Dailymotion, TikTok, Twitch, Bandcamp, Internet Archive, Mixcloud, Rumble, Odysee, Streamable, TED and Reddit.',
+      'Supported: YouTube, Instagram, Facebook, SoundCloud, Vimeo, Dailymotion, TikTok, Twitch, Bandcamp, Internet Archive, Mixcloud, Rumble, Odysee, Streamable, TED, Reddit and Imgur.',
     );
   }
 

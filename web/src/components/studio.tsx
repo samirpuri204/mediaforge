@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { AlertOctagon, RotateCcw } from "lucide-react";
 import type { Analysis, ApiErrorShape, Job } from "@/lib/types";
 import { validateMediaUrl } from "@/lib/validate";
@@ -11,39 +12,45 @@ import { FormatPicker, type TabKey } from "./format-picker";
 import { JobPanel } from "./job-panel";
 import { JobTray } from "./job-tray";
 import { Toaster, type Toast, type ToastKind } from "./toaster";
+import { PLATFORM_CATALOG } from "@/lib/platforms";
 
 const STORAGE_KEY = "mediaforge.jobs.v1";
 
 const SAMPLES: SampleLink[] = [
   {
-    label: "Big Buck Bunny · CC-BY · Blender",
+    label: "Big Buck Bunny (CC-BY, Blender)",
     url: "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
     color: "#8A8F98",
   },
   {
-    label: "Big Buck Bunny 4K · CC-BY · YouTube",
+    label: "Big Buck Bunny 4K (CC-BY, YouTube)",
     url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
     color: "#FF3B30",
   },
+  {
+    label: "Instagram Reel (1920p)",
+    url: "https://www.instagram.com/reel/De6vqoioym6/",
+    color: "#E1306C",
+  },
 ];
 
-const PLATFORMS = [
-  "YouTube",
-  "SoundCloud",
-  "Vimeo",
-  "TikTok",
-  "Twitch",
-  "Dailymotion",
-  "Bandcamp",
-  "Internet Archive",
-  "Mixcloud",
-  "Rumble",
-  "Reddit",
-  "TED",
-  "Odysee",
-  "Streamable",
-  "Imgur",
-];
+export interface HeroCopy {
+  badge: string;
+  title: ReactNode;
+  subtitle: string;
+}
+
+const DEFAULT_HERO: HeroCopy = {
+  badge: "A self-serve media studio running on yt-dlp and FFmpeg",
+  title: <>Every link, refined into the file you need.</>,
+  subtitle:
+    "Paste a link from a supported platform. MediaForge reads every available format, converts with FFmpeg and hands you a clean download — no accounts, no pop-ups, no drama.",
+};
+
+interface StudioProps {
+  hero?: HeroCopy;
+  samples?: SampleLink[];
+}
 
 function firstOptionId(analysis: Analysis, tab: TabKey): string | null {
   const list = tab === "video" ? analysis.video : tab === "audio" ? analysis.audio : analysis.conversions;
@@ -89,7 +96,7 @@ function triggerBrowserDownload(job: Job) {
   window.setTimeout(() => link.remove(), 1500);
 }
 
-export function Studio() {
+export function Studio({ hero = DEFAULT_HERO, samples = SAMPLES }: StudioProps) {
   const [url, setUrl] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
@@ -369,24 +376,22 @@ export function Studio() {
       <section className="relative px-5 pb-12 pt-14 sm:px-8 sm:pt-20">
         <div className="mx-auto max-w-4xl text-center">
           <span className="reveal inline-flex items-center gap-2 rounded-full border border-line bg-surface/55 px-3.5 py-1.5 text-[0.74rem] font-medium text-muted backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-ember" />
-            yt-dlp + FFmpeg · a self-serve media studio
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            {hero.badge}
           </span>
 
           <h1
-            className="reveal mt-6 text-balance text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[4.3rem]"
+            className="reveal mx-auto mt-6 max-w-4xl text-balance font-serif text-[3rem] font-normal leading-[0.98] tracking-[-0.02em] sm:text-[4.9rem]"
             style={{ animationDelay: "70ms" }}
           >
-            Every link, refined into{" "}
-            <span className="gradient-text font-serif font-normal italic tracking-[-0.015em]">the file you need.</span>
+            {hero.title}
           </h1>
 
           <p
             className="reveal mx-auto mt-6 max-w-xl text-pretty text-[1rem] leading-relaxed text-muted sm:text-[1.08rem]"
             style={{ animationDelay: "140ms" }}
           >
-            Paste a link from a supported platform. MediaForge reads every available format, converts with FFmpeg and hands you a
-            clean download — no accounts, no pop-ups, no drama.
+            {hero.subtitle}
           </p>
 
           <div className="reveal mx-auto mt-9 max-w-2xl" style={{ animationDelay: "200ms" }}>
@@ -399,18 +404,30 @@ export function Studio() {
               onSubmit={handleSubmit}
               analyzing={analyzing}
               error={inputError}
-              samples={SAMPLES}
+              samples={samples}
               onSample={handleSample}
             />
           </div>
 
           <div className="reveal mx-auto mt-9 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2" style={{ animationDelay: "260ms" }}>
-            <span className="font-mono text-[0.64rem] uppercase tracking-[0.2em] text-faint">Works with</span>
-            {PLATFORMS.map((name) => (
-              <span key={name} className="text-[0.78rem] font-medium text-muted/80">
-                {name}
-              </span>
-            ))}
+            <span className="text-[0.8rem] font-medium text-faint">Works with</span>
+            {PLATFORM_CATALOG.map((platform) =>
+              platform.href ? (
+                <Link
+                  key={platform.id}
+                  href={platform.href}
+                  className="focus-ring inline-flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-[0.78rem] font-medium text-ink transition hover:text-accent"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: platform.color }} aria-hidden="true" />
+                  {platform.name}
+                </Link>
+              ) : (
+                <span key={platform.id} className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-muted/80">
+                  <span className="h-1.5 w-1.5 rounded-full opacity-70" style={{ background: platform.color }} aria-hidden="true" />
+                  {platform.name}
+                </span>
+              ),
+            )}
           </div>
         </div>
       </section>
