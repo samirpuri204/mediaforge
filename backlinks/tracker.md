@@ -6,9 +6,9 @@ Listing copy for every form: `backlinks/profile.md` (tagline, short, medium, lon
 
 | Site | DR | Status | Sent | Listing | Link | Checked | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GitHub repo metadata (`samirpuri204/mediaforge`) | 98 | live | 2026-12-24 | https://github.com/samirpuri204/mediaforge | homepage field + README | 2026-12-24 | Done automatically: description, homepage URL, 10 topics. GitHub outbound links are typically nofollow. |
+| GitHub repo metadata (`samirpuri204/mediaforge`) | 98 | live | 2026-12-24 | https://github.com/samirpuri204/mediaforge | homepage field + README | 2026-12-24 | Done automatically: description, homepage URL, 10 topics (nextjs, yt-dlp, ffmpeg, video-downloader, instagram-reels, facebook-video, media-converter, self-hosted, typescript, tailwindcss). GitHub outbound links are typically nofollow. |
 | IndexNow (Bing, Yandex, Seznam, Naver) | — | sent | 2026-12-24 | api.indexnow.org | key file `/<key>.txt` on site | 2026-12-24 | Key file in `web/public/`. Re-submit new URLs after big changes. |
-| Internet Archive Wayback Machine | 92 | sent | 2026-12-24 | https://web.archive.org/web/*/mediaforge-pied.vercel.app | snapshot links to site | 2026-12-24 | Snapshots of `/`, `/instagram-reels-downloader`, `/facebook-video-downloader`. Archive links are nofollow; value is archival + discovery. |
+| Internet Archive Wayback Machine | 92 | live | 2026-12-24 | https://web.archive.org/web/20261224084609/https://mediaforge-pied.vercel.app/ | snapshot links to site | 2026-12-24 | Snapshots saved for `/` (20261224084609), `/instagram-reels-downloader` (20261224084629) and `/facebook-video-downloader`. Archive links are nofollow; value is archival + discovery. |
 | AlternativeTo | 81 | ready | — | https://alternativeto.net/manage-item/ | — | — | Free dofollow listing, 1–5 day moderation. Top citation source for "X alternatives". Needs account sign-in. |
 | SaaSHub | 80 | ready | — | https://www.saashub.com/submit | — | — | Free dofollow, 2–4 weeks. Needs account. |
 | Product Hunt | 91 | ready | — | https://www.producthunt.com/posts/new | — | — | Launch post. Needs account and a launch day; schedule it. |
@@ -21,7 +21,7 @@ Listing copy for every form: `backlinks/profile.md` (tagline, short, medium, lon
 | Twelve Tools | 83 | ready | — | https://twelve.tools/submit | — | — | AI/utility tool directory. |
 | StackShare | 78 | idea | — | https://stackshare.io/submit | — | — | Developer tool profile; slower review. |
 | Sitemap ping is obsolete | — | — | — | — | — | — | Google removed the sitemap ping endpoint in 2023. The sitemap is in Search Console instead. |
-| samirpuri.com.np portfolio (owned) | — | idea | — | — | project card → mediaforge | — | Strongest natural link: add MediaForge to the portfolio's project list. |
+| samirpuri.com.np portfolio (owned) | — | live | 2026-12-24 | https://samirpuri.com.np/#project | MediaForge project card → mediaforge-pied.vercel.app | 2026-12-24 | Added to `samirpuri204/samirpuri-portfolio` (commit `a6e43e8`), deployed to production. Live bundle serves the card; check the rendered page in a normal browser (the intro loader needs WebGL). |
 
 ## Rating over time
 
