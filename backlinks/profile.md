@@ -11,8 +11,13 @@ What every directory form asks for. Filled once, reused everywhere. Keep this fi
 - **Maker:** Samir Puri — https://samirpuri.com.np
 - **Contact e-mail for listings:** _TODO — add a public listings address before submitting; do not use a personal inbox_
 - **Social accounts:** GitHub — https://github.com/samirpuri204
-- **Logo:** `web/src/app/icon.svg` (SVG favicon). A 512×512 PNG export is still needed for directories that require it.
-- **Screenshots:** `https://www.mediaforge.bond/opengraph-image` (1200×630). Three 1280×800 product screenshots are still needed for launch pads.
+- **Logo:** https://www.mediaforge.bond/brand/logo-512.png (512×512 PNG; source `web/src/app/icon.svg`)
+- **Screenshots (1280×889, live product):**
+  - https://www.mediaforge.bond/screenshots/01-studio-home.jpg — home studio, light theme
+  - https://www.mediaforge.bond/screenshots/02-format-list.jpg — analyzed link with every stream listed
+  - https://www.mediaforge.bond/screenshots/03-download-complete.jpg — completed MP3 download
+  - https://www.mediaforge.bond/screenshots/04-dark-mode.jpg — completed download, dark theme
+- **OG image:** https://www.mediaforge.bond/opengraph-image (1200×630)
 - **Plan:** free directories only. No paid fast-track, no link farms, no automatic submission services.
 
 ## Texts
