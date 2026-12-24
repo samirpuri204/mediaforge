@@ -16,7 +16,7 @@
     {
       "action": "goto",
       "url": "https://www.mediaforge.bond/",
-      "caption": "Every link, refined",
+      "caption": "हरेक लिंक, तयार फाइलमा",
       "narration": "कुनै पनि सार्वजनिक लिंक पेस्ट गर्नुहोस्। मिडियाफोर्जले पेजले दिने साँचो स्ट्रिम देखाउँछ: रिजोल्युसन, कोडेक, साइज।",
       "audio": "/Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg2.mp3"
     },
@@ -40,7 +40,7 @@
     {
       "action": "click",
       "selector": "button:has-text('Instagram Reel')",
-      "caption": "Real streams, not guesses",
+      "caption": "साँचो स्ट्रिम, अनुमान होइन",
       "narration": "यो रिल हेर्नुहोस्। फुल एचडी भिडियो, अडियो मात्र, वा एमपी थ्री — प्रत्येकको साँचो साइज सहित। एउटा छान्नुहोस्, बाँकी FFmpeg ले गर्छ।",
       "audio": "/Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg3.mp3"
     },
@@ -51,7 +51,7 @@
     {
       "action": "scroll_to",
       "selector": "#platforms",
-      "caption": "Seventeen sites, one studio",
+      "caption": "सत्र साइट, एउटै स्टुडियो",
       "narration": "इन्स्टाग्राम, फेसबुक, युट्युब, टिकटक, साउन्डक्लाउड र अरू बाह्र। साइनअप छैन, वाटरमार्क छैन।",
       "audio": "/Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg4.mp3"
     },
@@ -62,7 +62,7 @@
     {
       "action": "goto",
       "url": "https://www.mediaforge.bond/youtube-video-downloader",
-      "caption": "A guide for every platform",
+      "caption": "हरेक प्लेटफर्मको गाइड",
       "narration": "हरेक प्लेटफर्मको आफ्नै गाइड छ — चरण, सीमा र जवाफ, पेस्ट गर्नु अघि नै।",
       "audio": "/Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg5.mp3"
     },
@@ -85,7 +85,7 @@
       "ms": 9600
     }
   ],
-  "durationSec": 71,
+  "durationSec": 68,
   "segments": [
     {
       "at": 0.6,
@@ -93,27 +93,27 @@
       "narration": "मिडियाफोर्ज। लिंक पेस्ट गर्नुहोस्, फर्म्याट छान्नुहोस्, सकियो।"
     },
     {
-      "at": 8.23,
-      "caption": "Every link, refined",
+      "at": 8.28,
+      "caption": "हरेक लिंक, तयार फाइलमा",
       "narration": "कुनै पनि सार्वजनिक लिंक पेस्ट गर्नुहोस्। मिडियाफोर्जले पेजले दिने साँचो स्ट्रिम देखाउँछ: रिजोल्युसन, कोडेक, साइज।"
     },
     {
-      "at": 22.24,
-      "caption": "Real streams, not guesses",
+      "at": 22.14,
+      "caption": "साँचो स्ट्रिम, अनुमान होइन",
       "narration": "यो रिल हेर्नुहोस्। फुल एचडी भिडियो, अडियो मात्र, वा एमपी थ्री — प्रत्येकको साँचो साइज सहित। एउटा छान्नुहोस्, बाँकी FFmpeg ले गर्छ।"
     },
     {
-      "at": 36.1,
-      "caption": "Seventeen sites, one studio",
+      "at": 34.05,
+      "caption": "सत्र साइट, एउटै स्टुडियो",
       "narration": "इन्स्टाग्राम, फेसबुक, युट्युब, टिकटक, साउन्डक्लाउड र अरू बाह्र। साइनअप छैन, वाटरमार्क छैन।"
     },
     {
-      "at": 46.33,
-      "caption": "A guide for every platform",
+      "at": 44.37,
+      "caption": "हरेक प्लेटफर्मको गाइड",
       "narration": "हरेक प्लेटफर्मको आफ्नै गाइड छ — चरण, सीमा र जवाफ, पेस्ट गर्नु अघि नै।"
     },
     {
-      "at": 58.75,
+      "at": 55.41,
       "caption": null,
       "narration": "सित्तैं, छिटो, र सीमाबारे इमानदार। अर्को फाइल एक पेस्ट टाढा: मिडियाफोर्ज डट बोन्ड।"
     }

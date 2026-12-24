@@ -134,7 +134,7 @@ A: Yes. A Next.js control plane (Vercel or any Node host) plus a Dockerised work
   - 16.2s cut with Nepali voiceover (ElevenLabs voice “Kaanchi — Expressive, Real & Emotional”; on-screen text English): /promo/mediaforge-promo-9x16-ne.mp4
   - silent 16.2s master: /promo/mediaforge-promo-9x16.mp4
   - narrated 59.4s walkthrough (ElevenLabs voiceover, captions): /promo/mediaforge-promo-voila-9x16.mp4
-  - narrated 71.4s walkthrough in Nepali (ElevenLabs voice “Abi — Deep, Steady, Nepali Storyteller”, eleven_v4; English captions): /promo/mediaforge-promo-voila-ne-9x16.mp4
+  - narrated 68.0s walkthrough in Nepali (Nepali captions) (ElevenLabs voice “Abi — Deep, Steady, Nepali Storyteller”, eleven_v4; English captions): /promo/mediaforge-promo-voila-ne-9x16.mp4
 - Author portfolio: https://samirpuri.com.np/
 
 ## Downloader guides
