@@ -19,6 +19,24 @@ Hosted demo limits: files up to 2.5 GB, media up to 60 minutes per job. Site lau
 - [Instagram Reels Downloader](https://www.mediaforge.bond/instagram-reels-downloader): Public Reels, video posts and IGTV up to 1920p; audio-only M4A and MP3; no login needed.
 - [Facebook Video Downloader](https://www.mediaforge.bond/facebook-video-downloader): Public Watch videos, page videos and Reels as MP4 at the quality Facebook serves.
 
+## Downloader guides
+
+- [YouTube Video Downloader](https://www.mediaforge.bond/youtube-video-downloader): Public YouTube videos and Shorts up to 4K, or audio as M4A or MP3.
+- [TikTok Video Downloader](https://www.mediaforge.bond/tiktok-video-downloader): Public TikTok posts and short vm.tiktok.com share links as MP4, plus the sound as audio.
+- [SoundCloud MP3 Downloader](https://www.mediaforge.bond/soundcloud-mp3-downloader): Public SoundCloud tracks converted to MP3, M4A, WAV or FLAC with FFmpeg.
+- [Vimeo Video Downloader](https://www.mediaforge.bond/vimeo-video-downloader): Public Vimeo videos at the renditions the creator published, as MP4.
+- [Reddit Video Downloader](https://www.mediaforge.bond/reddit-video-downloader): Reddit and v.redd.it clips with the separate DASH audio merged into one file.
+- [Twitch Clip Downloader](https://www.mediaforge.bond/twitch-clip-downloader): Public Twitch clips and playable VODs as MP4; subscriber-only VODs are refused.
+- [Dailymotion Video Downloader](https://www.mediaforge.bond/dailymotion-video-downloader): Public Dailymotion videos in every published quality tier, including dai.ly links.
+- [TED Talk Downloader](https://www.mediaforge.bond/ted-talk-downloader): Public TED and TED-Ed talks as MP4 or audio-only.
+- [Streamable Video Downloader](https://www.mediaforge.bond/streamable-video-downloader): Public Streamable clips as plain MP4.
+- [Rumble Video Downloader](https://www.mediaforge.bond/rumble-video-downloader): Public Rumble videos and livestream replays as MP4 or audio.
+- [Imgur GIF Downloader](https://www.mediaforge.bond/imgur-gif-downloader): Imgur GIFV and video posts saved as MP4 with sound when present.
+- [Bandcamp MP3 Downloader](https://www.mediaforge.bond/bandcamp-mp3-downloader): Public Bandcamp streams converted to MP3, FLAC, WAV or M4A; previews stay previews.
+- [Internet Archive Downloader](https://www.mediaforge.bond/internet-archive-downloader): Public-domain and CC films, audio and lectures from archive.org, convertible to MP4 or MP3.
+- [Mixcloud Downloader](https://www.mediaforge.bond/mixcloud-downloader): Public Mixcloud DJ sets and radio shows as audio, within the hosted 60-minute limit.
+- [Odysee Video Downloader](https://www.mediaforge.bond/odysee-video-downloader): Public Odysee videos as standard MP4 or audio, without a wallet or account.
+
 ## Supported platforms
 
 YouTube, Instagram (instagram.com, instagr.am), Facebook (facebook.com, fb.watch, fb.com), TikTok, SoundCloud, Vimeo, Dailymotion, Twitch, Bandcamp, Internet Archive, Mixcloud, Rumble, Odysee, Streamable, TED, Reddit (including v.redd.it), Imgur. Any other host is rejected before a request is made.
@@ -37,4 +55,5 @@ YouTube, Instagram (instagram.com, instagr.am), Facebook (facebook.com, fb.watch
 
 - [llms-full.txt](https://www.mediaforge.bond/llms-full.txt): fuller reference for AI assistants — platform capabilities, formats, limits, policies and FAQ.
 - [GitHub repository](https://github.com/samirpuri204/mediaforge): source code and self-hosting instructions.
+- [Samir Puri — author portfolio](https://samirpuri.com.np/): the developer behind MediaForge, projects and contact.
 - [Sitemap](https://www.mediaforge.bond/sitemap.xml)

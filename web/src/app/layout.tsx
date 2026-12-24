@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   creator: "MediaForge",
   category: "MultimediaApplication",
   alternates: {
-    canonical: "/",
+    canonical: `${SITE_URL}/`,
     types: { "text/markdown": "/llms.txt" },
   },
   openGraph: {

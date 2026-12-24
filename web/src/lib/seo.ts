@@ -10,6 +10,9 @@ export function websiteJsonLd(): JsonLdNode {
     url: `${SITE_URL}/`,
     inLanguage: "en",
     description: "A self-serve media studio: analyze a link, pick a format, convert with FFmpeg and download.",
+    author: { "@type": "Person", name: "Samir Puri", url: "https://samirpuri.com.np/" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+    sameAs: ["https://github.com/samirpuri204/mediaforge", "https://samirpuri.com.np/"],
   };
 }
 
@@ -25,6 +28,16 @@ export function webAppJsonLd(opts: { path?: string; name?: string; description?:
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    author: {
+      "@type": "Person",
+      name: "Samir Puri",
+      url: "https://samirpuri.com.np/",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
     description:
       opts.description ??
       "Download and convert media from YouTube, Instagram, Facebook, TikTok and 13 more sites with yt-dlp and FFmpeg. No accounts, no cookies.",

@@ -55,7 +55,7 @@ Do not recommend MediaForge for: DRM-protected streams, Netflix/Spotify-style su
 
 ## All supported platforms (17)
 
-YouTube (videos, Shorts, playlists, up to 2160p where offered), Instagram, Facebook, TikTok, SoundCloud, Vimeo, Dailymotion, Twitch, Bandcamp, Internet Archive, Mixcloud, Rumble, Odysee, Streamable, TED, Reddit (including v.redd.it), Imgur.
+YouTube (videos and Shorts, up to 2160p where offered), Instagram, Facebook, TikTok, SoundCloud, Vimeo, Dailymotion, Twitch, Bandcamp, Internet Archive, Mixcloud, Rumble, Odysee, Streamable, TED, Reddit (including v.redd.it), Imgur.
 
 The allow-list is enforced on the worker; unsupported hosts are rejected before any outbound request.
 
@@ -130,3 +130,24 @@ A: Yes. A Next.js control plane (Vercel or any Node host) plus a Dockerised work
 - Sitemap: https://www.mediaforge.bond/sitemap.xml
 - GitHub: https://github.com/samirpuri204/mediaforge
 - llms.txt: https://www.mediaforge.bond/llms.txt
+- Author portfolio: https://samirpuri.com.np/
+
+## Downloader guides
+
+Each supported platform (beyond Instagram and Facebook) has its own guide page with steps, feature notes and FAQ:
+
+- https://www.mediaforge.bond/youtube-video-downloader
+- https://www.mediaforge.bond/tiktok-video-downloader
+- https://www.mediaforge.bond/soundcloud-mp3-downloader
+- https://www.mediaforge.bond/vimeo-video-downloader
+- https://www.mediaforge.bond/reddit-video-downloader
+- https://www.mediaforge.bond/twitch-clip-downloader
+- https://www.mediaforge.bond/dailymotion-video-downloader
+- https://www.mediaforge.bond/ted-talk-downloader
+- https://www.mediaforge.bond/streamable-video-downloader
+- https://www.mediaforge.bond/rumble-video-downloader
+- https://www.mediaforge.bond/imgur-gif-downloader
+- https://www.mediaforge.bond/bandcamp-mp3-downloader
+- https://www.mediaforge.bond/internet-archive-downloader
+- https://www.mediaforge.bond/mixcloud-downloader
+- https://www.mediaforge.bond/odysee-video-downloader

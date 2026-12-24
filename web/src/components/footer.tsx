@@ -40,6 +40,18 @@ export function Footer() {
             <Link href="/facebook-video-downloader" className="transition hover:text-ink">
               Facebook video downloader
             </Link>
+            <Link href="/youtube-video-downloader" className="transition hover:text-ink">
+              YouTube video downloader
+            </Link>
+            <Link href="/tiktok-video-downloader" className="transition hover:text-ink">
+              TikTok video downloader
+            </Link>
+            <Link href="/soundcloud-mp3-downloader" className="transition hover:text-ink">
+              SoundCloud MP3 downloader
+            </Link>
+            <Link href="/#platforms" className="font-medium text-accent transition hover:text-ink">
+              All 17 platforms
+            </Link>
           </div>
           <div className="flex flex-col gap-2">
             <span className="text-[0.78rem] font-semibold text-ink">Project</span>
@@ -59,8 +71,16 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-4 text-[0.72rem] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span>© {new Date().getFullYear()} MediaForge Studio</span>
-          <span>Built with yt-dlp, FFmpeg and Next.js</span>
+          <span>
+            © {new Date().getFullYear()} MediaForge Studio · Built by{" "}
+            <a
+              href="https://samirpuri.com.np/"
+              className="font-medium text-ink underline decoration-line-strong underline-offset-2 transition hover:text-accent"
+            >
+              Samir Puri
+            </a>
+          </span>
+          <span>Powered by yt-dlp, FFmpeg and Next.js</span>
         </div>
       </div>
     </footer>
