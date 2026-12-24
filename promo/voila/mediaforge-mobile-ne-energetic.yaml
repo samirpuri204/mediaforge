@@ -1,5 +1,6 @@
 # MediaForge — 9:16 promo, energetic Nepali voice (Kaanchi), Nepali captions, maker credit.
 # Narration: promo/voila/script-ne-energetic.md — generate clips with make-energy-voice.sh first.
+# Captions are English (user preference); slides are Nepali, voiceover Nepali with English words pronounced in English.
 # English words stay in Latin script so ElevenLabs pronounces them in English.
 
 - action: slide
@@ -12,7 +13,7 @@
 
 - action: goto
   url: https://www.mediaforge.bond/
-  caption: "जुनसुकै platform को link"
+  caption: "Any social platform's link"
   narration: "Facebook, Instagram Reels, YouTube, TikTok — जुनसुकै platform को link paste गर्नुहोस्। MediaForge ले साँचो quality, size अनि format देखाउँछ।"
   audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne-energetic/seg2.mp3
 - action: hover
@@ -27,7 +28,7 @@
 
 - action: click
   selector: "button:has-text('Instagram Reel')"
-  caption: "साँचो quality, साँचो size"
+  caption: "Real quality, real size"
   narration: "यस्तै एउटा Reel हेर्नुहोस् — 1920p video, audio only, वा MP3। जे चाहिन्छ त्यही छान्नुहोस्, बाँकी काम FFmpeg ले गर्छ।"
   audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne-energetic/seg3.mp3
 - action: wait
@@ -35,7 +36,7 @@
 
 - action: scroll_to
   selector: "#platforms"
-  caption: "सत्र platform, एउटै ठाउँ"
+  caption: "Seventeen platforms, one place"
   narration: "सत्र platform, एउटै ठाउँ। Signup छैन, watermark छैन, सित्तैं छ।"
   audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne-energetic/seg4.mp3
 - action: wait
@@ -43,7 +44,7 @@
 
 - action: goto
   url: https://www.mediaforge.bond/youtube-video-downloader
-  caption: "हरेक platform को guide"
+  caption: "A guide for every platform"
   narration: "हरेक platform को छुट्टै guide छ — steps, limits अनि FAQ, ताकि paste गर्नु अघि नै थाहा होस्।"
   audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne-energetic/seg5.mp3
 - action: scroll
