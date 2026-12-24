@@ -4,13 +4,13 @@ A production-ready media analysis, conversion and download platform built on **y
 
 ## Live deployment
 
-- **Web (production):** https://mediaforge-pied.vercel.app — Vercel project `mediaforge` (account `samirpuri204`)
+- **Web (production):** https://www.mediaforge.bond — Vercel project `mediaforge` (account `samirpuri204`)
 - **Worker:** running the `worker/` build on the local machine with a strong `WORKER_API_KEY`, exposed through a Cloudflare quick tunnel (`cloudflared tunnel --url http://localhost:8787`). `WORKER_URL` / `WORKER_API_KEY` are stored as Vercel production secrets.
 - **Railway status:** the Railway workspace `SAMIR PURI's Projects` reports *"Your trial has expired. Please select a plan to continue using Railway."*, so the Docker worker could not be created there. Once a plan is active, run the commands in [Deployment → A](#a-worker-on-railway), then update `WORKER_URL` on Vercel and redeploy — nothing else changes.
 - Quick tunnels are ephemeral: if the tunnel URL changes, run `vercel env rm WORKER_URL production && vercel env add WORKER_URL production` with the new URL and `vercel deploy --prod`.
 - Production worker limits: `MAX_FILESIZE_MB=2500` and `JOB_TIMEOUT_MS=1800000` (30 min), raised from the 500 MB default so 4K/2160p jobs are selectable. Verified end-to-end: a YouTube 2160p job produced a 1.48 GB MKV (3840×2160 VP9 @ 60 fps + AAC, 634.6 s) and the signed download served HTTP 206 range requests.
 - **Source:** https://github.com/samirpuri204/mediaforge (public). Linked from the site footer.
-- **Search Console:** property `https://mediaforge-pied.vercel.app/` verified with the HTML-tag method (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is a Vercel production env var); `sitemap.xml` submitted and reported **Success** (1 page discovered). The first "Request indexing" attempt hit Google's daily quota — retry from URL Inspection tomorrow.
+- **Search Console:** property `https://www.mediaforge.bond/` verified with the HTML-tag method (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is a Vercel production env var); `sitemap.xml` submitted and reported **Success** (1 page discovered). The first "Request indexing" attempt hit Google's daily quota — retry from URL Inspection tomorrow.
 
 Paste a supported link → inspect real formats, codecs and sizes → confirm you are authorised → watch live progress → save the finished file. Files are temporary and deleted automatically.
 

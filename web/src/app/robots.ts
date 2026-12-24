@@ -21,7 +21,7 @@ const AI_CRAWLERS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mediaforge-pied.vercel.app").replace(/\/$/, "");
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mediaforge.bond").replace(/\/$/, "");
   const rules = [{ userAgent: "*", allow: "/", disallow: ["/api/"] }, ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/"] }))];
   return {
     rules,

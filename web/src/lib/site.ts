@@ -1,4 +1,4 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mediaforge-pied.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mediaforge.bond").replace(/\/$/, "");
 
 export const SITE_NAME = "MediaForge";
 

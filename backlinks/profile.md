@@ -3,7 +3,7 @@
 What every directory form asks for. Filled once, reused everywhere. Keep this file accurate — never add claims that are not live on the site.
 
 - **Name:** MediaForge
-- **Website:** https://mediaforge-pied.vercel.app
+- **Website:** https://www.mediaforge.bond
 - **Category:** Web app · video downloader and converter (online tool, developer tool)
 - **Audience:** people who want to save public video or audio offline; developers looking for a self-hosted yt-dlp web UI
 - **Price:** Free (no signup, no watermark, no ads)
@@ -12,7 +12,7 @@ What every directory form asks for. Filled once, reused everywhere. Keep this fi
 - **Contact e-mail for listings:** _TODO — add a public listings address before submitting; do not use a personal inbox_
 - **Social accounts:** GitHub — https://github.com/samirpuri204
 - **Logo:** `web/src/app/icon.svg` (SVG favicon). A 512×512 PNG export is still needed for directories that require it.
-- **Screenshots:** `https://mediaforge-pied.vercel.app/opengraph-image` (1200×630). Three 1280×800 product screenshots are still needed for launch pads.
+- **Screenshots:** `https://www.mediaforge.bond/opengraph-image` (1200×630). Three 1280×800 product screenshots are still needed for launch pads.
 - **Plan:** free directories only. No paid fast-track, no link farms, no automatic submission services.
 
 ## Texts
