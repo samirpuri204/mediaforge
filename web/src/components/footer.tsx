@@ -61,6 +61,20 @@ export function Footer() {
             <a href="/llms.txt" className="transition hover:text-ink">
               llms.txt for AI assistants
             </a>
+            <a
+              href="https://fazier.com/launches/www.mediaforge.bond"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex"
+              aria-label="MediaForge on Fazier"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
+                width={120}
+                alt="Fazier badge"
+              />
+            </a>
           </div>
         </nav>
 
