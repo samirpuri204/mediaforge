@@ -10,6 +10,7 @@ A production-ready media analysis, conversion and download platform built on **y
 - Quick tunnels are ephemeral: if the tunnel URL changes, run `vercel env rm WORKER_URL production && vercel env add WORKER_URL production` with the new URL and `vercel deploy --prod`.
 - Production worker limits: `MAX_FILESIZE_MB=2500` and `JOB_TIMEOUT_MS=1800000` (30 min), raised from the 500 MB default so 4K/2160p jobs are selectable. Verified end-to-end: a YouTube 2160p job produced a 1.48 GB MKV (3840×2160 VP9 @ 60 fps + AAC, 634.6 s) and the signed download served HTTP 206 range requests.
 - **Source:** https://github.com/samirpuri204/mediaforge (public). Linked from the site footer.
+- **Author:** Samir Puri — https://samirpuri.com.np/ (linked sitewide in the footer, JSON-LD `author`, and `llms.txt`).
 - **Search Console:** property `https://www.mediaforge.bond/` verified with the HTML-tag method (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is a Vercel production env var); `sitemap.xml` submitted and reported **Success** (1 page discovered). The first "Request indexing" attempt hit Google's daily quota — retry from URL Inspection tomorrow.
 
 Paste a supported link → inspect real formats, codecs and sizes → confirm you are authorised → watch live progress → save the finished file. Files are temporary and deleted automatically.
@@ -29,6 +30,15 @@ Paste a supported link → inspect real formats, codecs and sizes → confirm yo
 The browser never talks to the worker with credentials. The Vercel functions are the only holder of `WORKER_API_KEY`; downloads use short-lived HMAC-signed URLs so large files bypass Vercel's 4.5 MB response limit.
 
 ---
+
+## SEO / AEO pages
+
+- `/` — studio, platform directory and FAQ (WebSite + WebApplication + FAQPage + HowTo JSON-LD)
+- `/instagram-reels-downloader`, `/facebook-video-downloader` — hand-written platform landings
+- 15 further guides generated from `web/src/lib/downloaders.ts` via `/[platform]`: YouTube, TikTok, SoundCloud, Vimeo, Reddit, Twitch, Dailymotion, TED, Streamable, Rumble, Imgur, Bandcamp, Internet Archive, Mixcloud, Odysee — each with its own title, description, HowTo, FAQ and breadcrumb JSON-LD
+- `web/public/llms.txt`, `llms-full.txt` — AI answer-engine summaries; `robots.ts` allows the major AI crawlers; `sitemap.ts` lists every guide
+- `web/src/proxy.ts` — 301 from the old `mediaforge-pied.vercel.app` host to the custom domain
+- Backlink kit and directory tracker: [`backlinks/`](backlinks/)
 
 ## Repository layout
 
