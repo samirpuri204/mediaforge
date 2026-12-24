@@ -9,8 +9,12 @@ What every directory form asks for. Filled once, reused everywhere. Keep this fi
 - **Price:** Free (no signup, no watermark, no ads)
 - **Launched:** 24 December 2026
 - **Maker:** Samir Puri — https://samirpuri.com.np
-- **Contact e-mail for listings:** _TODO — add a public listings address before submitting; do not use a personal inbox_
+- **Contact e-mail for listings:** _TODO — add a public listings address before submitting; do not use a personal inbox._ The signed-in directory accounts use `samirpuri204@gmail.com`; AlternativeTo, LibHunt, Peerlist and DevHunt did not ask for a public address, SaaSHub does.
 - **Social accounts:** GitHub — https://github.com/samirpuri204
+- **Source code:** https://github.com/samirpuri204/mediaforge · MIT licence · TypeScript · self-hosted via Docker
+- **Tags used on directories:** video-downloader, yt-dlp, ffmpeg, self-hosted, nextjs, instagram-reels, facebook-video, video-downloading, video-conversion, open-source
+- **Built with (Peerlist):** Next.js, yt-dlp, TypeScript, Docker, FFmpeg
+- **Local upload copies:** `backlinks/assets/logo-512.png` and `backlinks/assets/0[1-4]-*.jpg`
 - **Logo:** https://www.mediaforge.bond/brand/logo-512.png (512×512 PNG; source `web/src/app/icon.svg`)
 - **Screenshots (1280×889, live product):**
   - https://www.mediaforge.bond/screenshots/01-studio-home.jpg — home studio, light theme
