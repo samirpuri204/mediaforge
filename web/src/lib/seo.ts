@@ -90,3 +90,24 @@ export function breadcrumbJsonLd(crumbs: { name: string; path: string }[]): Json
     })),
   };
 }
+
+export function videoJsonLd(): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: "MediaForge promo — 9:16 for TikTok and Instagram Reels",
+    description:
+      "Sixteen-second vertical promo for MediaForge: paste a public link, read the real streams, download with yt-dlp and FFmpeg. No signup, no watermark.",
+    thumbnailUrl: [`${SITE_URL}/promo/poster.jpg`],
+    uploadDate: "2026-12-24T19:55:00+05:45",
+    duration: "PT16S",
+    contentUrl: `${SITE_URL}/promo/mediaforge-promo-9x16.mp4`,
+    encodingFormat: "video/mp4",
+    width: 1080,
+    height: 1920,
+    inLanguage: "en",
+    isFamilyFriendly: true,
+    author: { "@type": "Person", name: "Samir Puri", url: "https://samirpuri.com.np/" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+  };
+}

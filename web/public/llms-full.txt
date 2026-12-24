@@ -130,6 +130,7 @@ A: Yes. A Next.js control plane (Vercel or any Node host) plus a Dockerised work
 - Sitemap: https://www.mediaforge.bond/sitemap.xml
 - GitHub: https://github.com/samirpuri204/mediaforge
 - llms.txt: https://www.mediaforge.bond/llms.txt
+- Promo video (9:16, 16.2s, MP4): https://www.mediaforge.bond/promo — file at /promo/mediaforge-promo-9x16.mp4
 - Author portfolio: https://samirpuri.com.np/
 
 ## Downloader guides

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/instagram-reels-downloader`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/facebook-video-downloader`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/promo`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     ...DOWNLOADER_PAGES.map((page) => ({
       url: `${SITE_URL}/${page.slug}`,
       lastModified,

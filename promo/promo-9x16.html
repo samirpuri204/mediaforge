@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MediaForge promo — 9:16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #070b14;
+    --ink: #f3f6fc;
+    --muted: #93a0b8;
+    --line: rgba(255, 255, 255, 0.11);
+    --card: rgba(255, 255, 255, 0.05);
+    --accent: #6d8cff;
+    --accent-2: #2ed3c6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body {
+    font-family: "Geist", system-ui, sans-serif;
+    color: var(--ink);
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+  .scene { position: absolute; inset: 0; padding: 262px 84px 392px; display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+  .orb { position: absolute; border-radius: 999px; filter: blur(110px); opacity: 0.55; pointer-events: none; }
+  .orb-a { width: 760px; height: 760px; left: -220px; top: 120px; background: #1f4bff; }
+  .orb-b { width: 620px; height: 620px; right: -200px; top: 760px; background: #0f8f9c; opacity: 0.42; }
+  .orb-c { width: 520px; height: 520px; left: 220px; bottom: -160px; background: #2a3fd0; opacity: 0.35; }
+  .grade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,11,20,0.55), rgba(7,11,20,0.15) 35%, rgba(7,11,20,0.75)); }
+  .grain { position: absolute; inset: 0; opacity: 0.05; background-image: radial-gradient(rgba(255,255,255,0.7) 0.6px, transparent 0.7px); background-size: 4px 4px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 12px; align-self: flex-start;
+    padding: 16px 26px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.05); font-size: 30px; letter-spacing: 0.01em; color: #d6e0f4;
+  }
+  .dot { width: 14px; height: 14px; border-radius: 999px; background: var(--accent-2); box-shadow: 0 0 22px var(--accent-2); }
+
+  h1.serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 0.98; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent); }
+
+  .card {
+    border-radius: 40px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+    backdrop-filter: blur(18px); box-shadow: 0 40px 120px -50px rgba(31, 75, 255, 0.65);
+  }
+  .urlbar { display: flex; align-items: center; gap: 20px; padding: 34px 36px; margin-top: 56px; }
+  .urltext { font-size: 38px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; }
+  .caret { width: 4px; height: 48px; background: var(--accent-2); border-radius: 4px; }
+  .btn {
+    margin-left: auto; flex-shrink: 0; padding: 22px 38px; border-radius: 999px; font-size: 32px; font-weight: 600;
+    background: linear-gradient(100deg, var(--accent), var(--accent-2)); color: #06101c;
+  }
+
+  .rows { margin-top: 40px; display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; align-items: center; gap: 24px; padding: 30px 34px; border-radius: 30px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
+  .row.active { border-color: rgba(109,140,255,0.85); background: linear-gradient(100deg, rgba(109,140,255,0.22), rgba(46,211,198,0.12)); }
+  .res { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; width: 190px; }
+  .meta { font-size: 28px; color: var(--muted); }
+  .size { margin-left: auto; font-size: 34px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .best { font-size: 22px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #06101c; background: var(--accent-2); padding: 8px 16px; border-radius: 999px; }
+
+  .bar { height: 26px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; margin-top: 34px; }
+  .bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .tick { display: inline-flex; align-items: center; gap: 16px; font-size: 34px; margin-top: 34px; }
+  .tick .mark { width: 54px; height: 54px; border-radius: 999px; background: var(--accent-2); color: #06101c; display: grid; place-items: center; font-weight: 700; font-size: 34px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 48px; }
+  .chip { display: inline-flex; align-items: center; gap: 14px; padding: 22px 30px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.045); font-size: 32px; }
+  .chip i { width: 16px; height: 16px; border-radius: 999px; display: block; }
+
+  .wave { display: flex; align-items: flex-end; gap: 12px; height: 150px; margin-top: 38px; }
+  .wave span { display: block; width: 18px; border-radius: 10px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); }
+
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .brand svg { width: 104px; height: 104px; }
+  .brand b { font-size: 46px; font-weight: 600; letter-spacing: -0.03em; }
+  .domain {
+    display: inline-flex; align-items: center; align-self: flex-start; margin-top: 44px;
+    padding: 26px 42px; border-radius: 999px; font-size: 44px; font-weight: 600; letter-spacing: -0.01em;
+    background: linear-gradient(100deg, var(--accent), var(--accent-2)); color: #06101c;
+  }
+  .foot { font-size: 30px; color: var(--muted); margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="orb orb-a"></div>
+<div class="orb orb-b"></div>
+<div class="orb orb-c"></div>
+<div class="grade"></div>
+<div class="grain"></div>
+
+<!-- 1 · HOOK 0.0 → 2.7 -->
+<section class="scene" data-in="0" data-out="2.7" id="s1">
+  <div class="pill anim" data-in="0.10" data-dur="0.45"><span class="dot"></span> Free · no signup · no watermark</div>
+  <h1 class="serif anim" data-in="0.28" data-dur="0.55" style="font-size: 132px; margin-top: 70px;">Every link,<br />refined into the<br /><span style="font-style: italic; color: var(--accent-2);">file you need.</span></h1>
+  <div class="card urlbar anim" data-in="0.95" data-dur="0.45">
+    <span class="accent" style="font-size: 34px;">&#8599;</span>
+    <span class="urltext" id="typed"></span><span class="caret" id="caret"></span>
+    <span class="btn">Analyze</span>
+  </div>
+  <p class="foot anim" data-in="1.5" data-dur="0.45">Paste a public link. MediaForge lists every format the platform offers.</p>
+</section>
+
+<!-- 2 · FORMATS 2.7 → 5.9 -->
+<section class="scene" data-in="2.7" data-out="5.9" id="s2">
+  <div class="pill anim" data-in="2.8" data-dur="0.4"><span class="dot"></span> Instagram Reel · 73s · 1080×1920</div>
+  <h1 class="serif anim" data-in="2.9" data-dur="0.5" style="font-size: 100px; margin-top: 44px;">Read the real streams.</h1>
+  <div class="rows">
+    <div class="row active anim" data-in="3.15" data-dur="0.4"><span class="res">1920p</span><span class="meta">H.264 + AAC · MKV</span><span class="best">Best</span><span class="size">6.4 MB</span></div>
+    <div class="row anim" data-in="3.32" data-dur="0.4"><span class="res">1280p</span><span class="meta">H.264 + AAC · MP4</span><span class="size">3.9 MB</span></div>
+    <div class="row anim" data-in="3.49" data-dur="0.4"><span class="res">960p</span><span class="meta">H.264 + AAC · MP4</span><span class="size">2.8 MB</span></div>
+    <div class="row anim" data-in="3.66" data-dur="0.4"><span class="res">640p</span><span class="meta">H.264 + AAC · MP4</span><span class="size">1.6 MB</span></div>
+    <div class="row anim" data-in="3.83" data-dur="0.4"><span class="res">Audio</span><span class="meta">M4A · 128 kbps</span><span class="size">1.8 MB</span></div>
+  </div>
+  <p class="foot anim" data-in="4.3" data-dur="0.45">Resolution, codecs, container and size — shown before anything downloads.</p>
+</section>
+
+<!-- 3 · PROGRESS 5.9 → 8.9 -->
+<section class="scene" data-in="5.9" data-out="8.9" id="s3">
+  <div class="pill anim" data-in="6.0" data-dur="0.4"><span class="dot"></span> yt-dlp fetches · FFmpeg refines</div>
+  <h1 class="serif anim" data-in="6.1" data-dur="0.5" style="font-size: 108px; margin-top: 46px;">Merged, converted,<br />handed over.</h1>
+  <div class="card anim" data-in="6.5" data-dur="0.45" style="margin-top: 60px; padding: 46px 44px;">
+    <div style="display:flex; align-items:center; gap:18px;">
+      <span style="font-size: 38px; font-weight: 600;">Big Buck Bunny · MP3 192 kbps</span>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+    <div style="display:flex; justify-content:space-between; margin-top:26px; font-size:30px;" class="muted">
+      <span id="status">Fetching the media stream</span>
+      <span id="pct" style="font-variant-numeric: tabular-nums;">0%</span>
+    </div>
+    <div class="tick anim" data-in="8.15" data-dur="0.4"><span class="mark">&#10003;</span> Ready — saved straight to your device</div>
+  </div>
+  <p class="foot anim" data-in="6.9" data-dur="0.45">Live progress, speed and ETA. Files deleted from the server after the job.</p>
+</section>
+
+<!-- 4 · PLATFORMS 8.9 → 11.7 -->
+<section class="scene" data-in="8.9" data-out="11.7" id="s4">
+  <h1 class="serif anim" data-in="9.0" data-dur="0.5" style="font-size: 118px;">Seventeen sites,<br />one studio.</h1>
+  <div class="chips" id="chips"></div>
+  <p class="foot anim" data-in="10.2" data-dur="0.45">Reels up to 1920p, Facebook Watch as MP4, YouTube, TikTok, SoundCloud and more.</p>
+</section>
+
+<!-- 5 · CONVERT 11.7 → 13.9 -->
+<section class="scene" data-in="11.7" data-out="13.9" id="s5">
+  <div class="pill anim" data-in="11.8" data-dur="0.4"><span class="dot"></span> Video or audio only</div>
+  <h1 class="serif anim" data-in="11.9" data-dur="0.5" style="font-size: 112px; margin-top: 44px;">One link in.<br />MP4 or MP3 out.</h1>
+  <div class="card anim" data-in="12.2" data-dur="0.45" style="margin-top: 56px; padding: 44px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size: 42px; font-weight: 600;">Reel → MP3 192 kbps</span>
+      <span class="meta">FFmpeg</span>
+    </div>
+    <div class="wave" id="wave"></div>
+  </div>
+  <p class="foot anim" data-in="12.6" data-dur="0.45">MP4 · WebM · MP3 · M4A · WAV · FLAC · GIF</p>
+</section>
+
+<!-- 6 · CTA 13.9 → 16.2 -->
+<section class="scene" data-in="13.9" data-out="16.2" id="s6" style="justify-content: center; padding-bottom: 300px;">
+  <div class="brand anim" data-in="14.0" data-dur="0.5">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#6D8CFF"/><stop offset="0.55" stop-color="#1F4BFF"/><stop offset="1" stop-color="#2ED3C6"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path d="M13 20h18" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M13 31h11" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/><path d="M34 26v17c0 2 2.2 3.1 3.8 2.1l14-8.5c1.6-.9 1.6-3.3 0-4.2l-14-8.5C36.2 22.9 34 24 34 26Z" fill="#FFFFFF" fill-opacity=".9"/></svg>
+    <b>MediaForge</b>
+  </div>
+  <h1 class="serif anim" data-in="14.2" data-dur="0.55" style="font-size: 142px; margin-top: 70px;">Paste a link.<br />Pick a format.<br /><span style="font-style: italic; color: var(--accent-2);">Done.</span></h1>
+  <span class="domain anim" data-in="14.75" data-dur="0.5">mediaforge.bond</span>
+  <p class="foot anim" data-in="15.0" data-dur="0.5">Download Instagram Reels, Facebook and YouTube videos free</p>
+</section>
+
+<script>
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+  const anims = [...document.querySelectorAll(".anim")];
+  const scenes = [...document.querySelectorAll(".scene")];
+  const typed = document.getElementById("typed");
+  const caret = document.getElementById("caret");
+  const fill = document.getElementById("fill");
+  const pct = document.getElementById("pct");
+  const status = document.getElementById("status");
+  const wave = document.getElementById("wave");
+  const chipsEl = document.getElementById("chips");
+  const URL_TEXT = "instagram.com/reel/De6vqoioym6";
+
+  const PLATFORMS = [
+    ["Instagram", "#E1306C"], ["Facebook", "#1877F2"], ["YouTube", "#FF3B30"], ["TikTok", "#25F4EE"],
+    ["SoundCloud", "#FF5500"], ["Vimeo", "#1AB7EA"], ["Reddit", "#FF4500"], ["Twitch", "#9146FF"],
+    ["TED", "#E62B1E"], ["Dailymotion", "#0A66FF"], ["Rumble", "#85C742"], ["Mixcloud", "#5000FF"],
+    ["Bandcamp", "#629AA9"], ["Imgur", "#1BB76E"], ["Streamable", "#0F90FA"], ["Odysee", "#EF1970"],
+    ["Internet Archive", "#8A8F98"],
+  ];
+  PLATFORMS.forEach(([name, color], i) => {
+    const chip = document.createElement("span");
+    chip.className = "chip anim";
+    chip.dataset.in = (9.2 + i * 0.045).toFixed(3);
+    chip.dataset.dur = "0.32";
+    chip.dataset.y = "22";
+    chip.innerHTML = `<i style="background:${color}"></i>${name}`;
+    chipsEl.appendChild(chip);
+    anims.push(chip);
+  });
+  for (let i = 0; i < 26; i++) {
+    const bar = document.createElement("span");
+    bar.style.height = "18px";
+    wave.appendChild(bar);
+  }
+  const waveBars = [...wave.children];
+
+  window.seek = (t) => {
+    for (const sc of scenes) {
+      const a = parseFloat(sc.dataset.in), b = parseFloat(sc.dataset.out);
+      let o = 1;
+      if (t < a) o = 0;
+      else if (t < a + 0.35) o = easeOut((t - a) / 0.35);
+      else if (t > b - 0.3) o = clamp((b - t) / 0.3);
+      sc.style.opacity = o.toFixed(3);
+      sc.style.visibility = o <= 0.001 ? "hidden" : "visible";
+    }
+    for (const el of anims) {
+      const a = parseFloat(el.dataset.in);
+      const d = parseFloat(el.dataset.dur || "0.45");
+      const y = parseFloat(el.dataset.y || "28");
+      const p = easeOut((t - a) / d);
+      el.style.opacity = p.toFixed(3);
+      el.style.transform = `translateY(${((1 - p) * y).toFixed(2)}px)`;
+    }
+    // typing
+    const tp = clamp((t - 1.05) / 0.9);
+    typed.textContent = URL_TEXT.slice(0, Math.round(tp * URL_TEXT.length));
+    caret.style.opacity = t > 0.9 && t < 2.7 ? (Math.floor(t * 2.2) % 2 === 0 ? "1" : "0.15") : "0";
+
+    // progress bar 6.7 → 8.15
+    const pp = easeInOut(clamp((t - 6.7) / 1.45));
+    fill.style.width = (pp * 100).toFixed(1) + "%";
+    pct.textContent = Math.round(pp * 100) + "%";
+    status.textContent = pp >= 1 ? "Complete · 15.2 MB" : pp > 0.55 ? "Converting with FFmpeg" : pp > 0 ? "Fetching the media stream" : "Preparing";
+
+    // waveform
+    const live = t > 11.9 && t < 13.9;
+    waveBars.forEach((bar, i) => {
+      const h = live ? 22 + Math.abs(Math.sin(t * 5.2 + i * 0.55)) * 118 * (0.45 + 0.55 * Math.abs(Math.sin(i * 0.4 + 1))) : 14;
+      bar.style.height = h.toFixed(1) + "px";
+    });
+  };
+  window.seek(0);
+</script>
+</body>
+</html>

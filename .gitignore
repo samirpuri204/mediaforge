@@ -12,3 +12,7 @@ e2e/package-lock.json
 mediaforge/e2e
 
 .vercel
+
+promo/preview/
+promo/poster.png
+promo/node_modules
