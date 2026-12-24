@@ -139,11 +139,32 @@ export function nepaliVideoJsonLd(): JsonLdNode {
     "@type": "VideoObject",
     name: "MediaForge — नेपाली voiceover walkthrough (9:16)",
     description:
-      "Seventy-one-second vertical walkthrough of MediaForge narrated in Nepali: paste a public Reel link, read the real streams (1920p to audio-only), see seventeen supported platforms and open a downloader guide. Voice: ElevenLabs “Abi — Deep, Steady, Nepali Storyteller”.",
+      "Seventy-three-second vertical walkthrough of MediaForge narrated in Nepali: paste a public Reel link, read the real streams (1920p to audio-only), see seventeen supported platforms and open a downloader guide. Voice: ElevenLabs “Abi — Deep, Steady, Nepali Storyteller”.",
     thumbnailUrl: [`${SITE_URL}/promo/mediaforge-promo-voila-ne-poster.jpg`],
     uploadDate: "2026-12-24T20:57:00+05:45",
-    duration: "PT71S",
+    duration: "PT73S",
     contentUrl: `${SITE_URL}/promo/mediaforge-promo-voila-ne-9x16.mp4`,
+    encodingFormat: "video/mp4",
+    width: 1080,
+    height: 1920,
+    inLanguage: "ne",
+    isFamilyFriendly: true,
+    author: { "@type": "Person", name: "Samir Puri", url: "https://samirpuri.com.np/" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+  };
+}
+
+export function energeticVideoJsonLd(): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: "MediaForge — कुनै पनि social media बाट video download (Nepali)",
+    description:
+      "Vertical Nepali promo for MediaForge: download video from any social platform — Facebook, Instagram Reels, YouTube, TikTok and thirteen more. English words are pronounced in English. Built by Samir Puri.",
+    thumbnailUrl: [`${SITE_URL}/promo/mediaforge-promo-ne-energetic-poster.jpg`],
+    uploadDate: "2026-12-24T22:05:00+05:45",
+    duration: "PT70S",
+    contentUrl: `${SITE_URL}/promo/mediaforge-promo-ne-energetic-9x16.mp4`,
     encodingFormat: "video/mp4",
     width: 1080,
     height: 1920,

@@ -1,5 +1,6 @@
 # MediaForge — 9:16 promo, energetic Nepali voice (Kaanchi), Nepali captions, maker credit.
-# Narration: promo/voila/script-ne-energetic.md — generate clips with make-energy-voice.sh first.
+# Narration: promo/voila/audio-ne-energetic/seg1-7.mp3 — voiced with Microsoft Edge TTS voice ne-NP-HemkalaNeural (free)
+# because the ElevenLabs free quota was exhausted; make-energy-voice.sh regenerates the same lines with ElevenLabs Kaanchi.
 # Captions are English (user preference); slides are Nepali, voiceover Nepali with English words pronounced in English.
 # English words stay in Latin script so ElevenLabs pronounces them in English.
 
@@ -9,7 +10,7 @@
   accent: "#1F4BFF"
   narration: "MediaForge — कुनै पनि social media बाट video download गर्न मिल्ने सजिलो र free tool।"
   audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne-energetic/seg1.mp3
-  ms: 5200
+  ms: 7000
 
 - action: goto
   url: https://www.mediaforge.bond/
@@ -59,7 +60,7 @@
   accent: "#2ED3C6"
   narration: "यो tool मैले, Samir Puri ले बनाएको हुँ।"
   audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne-energetic/seg6.mp3
-  ms: 3800
+  ms: 4300
 
 - action: slide
   title: "mediaforge.bond"
@@ -67,4 +68,4 @@
   accent: "#1F4BFF"
   narration: "mediaforge.bond — link paste गर्नुहोस्, format छान्नुहोस्, download गर्नुहोस्।"
   audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne-energetic/seg7.mp3
-  ms: 6200
+  ms: 6600

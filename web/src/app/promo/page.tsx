@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/structured-data";
-import { breadcrumbJsonLd, narratedVideoJsonLd, nepaliVideoJsonLd, videoJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, energeticVideoJsonLd, narratedVideoJsonLd, nepaliVideoJsonLd, videoJsonLd } from "@/lib/seo";
 
 const PATH = "/promo";
 const TITLE = "Promo videos (9:16) for TikTok and Instagram Reels";
 const DESCRIPTION =
-  "Three vertical promo cuts for MediaForge: a 16-second cut with a Nepali voiceover, a 59-second English walkthrough and a Nepali walkthrough, all with English on-screen text. Free to reuse when posting about MediaForge on TikTok, Reels or Shorts.";
+  "Four vertical promo cuts for MediaForge: a Nepali energetic walkthrough presenting MediaForge as a video downloader for any social platform, a 16-second cut with a Nepali voiceover, a 59-second English walkthrough and a Nepali walkthrough. Free to reuse when posting about MediaForge on TikTok, Reels or Shorts.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,6 +40,25 @@ const CHECKS = [
 
 const CUTS = [
   {
+    key: "energetic",
+    label: "Energetic Nepali cut",
+    title: "70 seconds, कुनै पनि social media बाट video download",
+    video: "/promo/mediaforge-promo-ne-energetic-9x16.mp4",
+    poster: "/promo/mediaforge-promo-ne-energetic-poster.jpg",
+    download: "mediaforge-promo-ne-energetic-9x16.mp4",
+    specs: "69.9 s · 1080×1920 · 30 fps · H.264 + AAC (Nepali voiceover) · English captions",
+    note: "Recorded on the live site and voiced in Nepali with a bright, natural female voice (Microsoft Edge neural voice “Hemkala”, ne-NP). English words such as video download, link, MP4 and social media are pronounced in English. Slides are Nepali; captions stay English. Ends with “बनाउने: Samir Puri · samirpuri.com.np”.",
+    beats: [
+      "0.6s — Title card: MediaForge — “कुनै पनि social media बाट video download”.",
+      "8.7s — Homepage: “Facebook, Instagram Reels, YouTube, TikTok — जुनसुकै platform को link”.",
+      "23.7s — Clicks the “Instagram Reel (1920p)” sample; the live analyze returns 1920p / 1280p / 960p / 640p plus audio.",
+      "35.8s — Supported platforms: seventeen platforms, one place.",
+      "43.4s — YouTube guide page: a guide for every platform.",
+      "55.0s — Maker card: बनाउने: Samir Puri · samirpuri.com.np.",
+      "60.4s — End card: mediaforge.bond — link paste, format छान, download.",
+    ],
+  },
+  {
     key: "nepali16",
     label: "Nepali voiceover cut",
     title: "16 seconds, Kaanchi voice",
@@ -55,7 +74,7 @@ const CUTS = [
       "5.9s — yt-dlp fetches, FFmpeg converts to MP3, done.",
       "8.9s — Seventeen platforms, one studio.",
       "11.7s — One link in, MP4 or MP3 out.",
-      "13.9s — Call to action: mediaforge.bond.",
+      "13.9s — Call to action: mediaforge.bond, with “Built by Samir Puri · samirpuri.com.np”.",
     ],
   },
   {
@@ -79,19 +98,19 @@ const CUTS = [
   {
     key: "nepali",
     label: "Nepali narrated cut",
-    title: "71 seconds, नेपाली voiceover",
+    title: "73 seconds, नेपाली voiceover",
     video: "/promo/mediaforge-promo-voila-ne-9x16.mp4",
     poster: "/promo/mediaforge-promo-voila-ne-poster.jpg",
     download: "mediaforge-promo-voila-ne-9x16.mp4",
-    specs: "71.4 s · 1080×1920 · 30 fps · H.264 + AAC (Nepali voiceover) · English captions",
-    note: "Same live-site recording, narrated in Nepali with the ElevenLabs voice “Abi — Deep, Steady, Nepali Storyteller” (eleven_v4). Slides are Nepali; the burned-in captions stay English.",
+    specs: "72.7 s · 1080×1920 · 30 fps · H.264 + AAC (Nepali voiceover) · English captions",
+    note: "Same live-site recording, narrated in Nepali with the ElevenLabs voice “Abi — Deep, Steady, Nepali Storyteller” (eleven_v4). Slides are Nepali; the burned-in captions stay English. End card credits “बनाउने: Samir Puri · samirpuri.com.np”.",
     beats: [
       "0.6s — Title card: मिडियाफोर्ज — “लिंक पेस्ट। फर्म्याट छान। सकियो।”",
-      "8.2s — Homepage hero and studio bar, then the supported-platforms list.",
-      "22.2s — Clicks the “Instagram Reel (1920p)” sample: the live analyze returns 1920p / 1280p / 960p / 640p plus audio.",
-      "36.1s — Supported platforms: seventeen sites, one studio.",
-      "46.3s — YouTube guide page: steps, limits and answers.",
-      "58.8s — End card: mediaforge.bond — “निःशुल्क। साइनअप छैन। वाटरमार्क छैन।”",
+      "8.3s — Homepage hero and studio bar, then the supported-platforms list.",
+      "23.7s — Clicks the “Instagram Reel (1920p)” sample: the live analyze returns 1920p / 1280p / 960p / 640p plus audio.",
+      "35.6s — Supported platforms: seventeen sites, one studio.",
+      "45.9s — YouTube guide page: steps, limits and answers.",
+      "60.0s — End card: mediaforge.bond — “बनाउने: Samir Puri · samirpuri.com.np”.",
     ],
   },
 ];
@@ -109,6 +128,7 @@ export default function PromoPage() {
       <JsonLd data={videoJsonLd()} />
       <JsonLd data={narratedVideoJsonLd()} />
       <JsonLd data={nepaliVideoJsonLd()} />
+      <JsonLd data={energeticVideoJsonLd()} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -127,15 +147,15 @@ export default function PromoPage() {
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 sm:px-8 sm:py-20">
         <p className="text-[0.84rem] font-semibold text-accent">Promo films · 9:16</p>
         <h1 className="mt-2 max-w-3xl text-balance font-serif text-[2.6rem] font-normal leading-[1] tracking-[-0.02em] sm:text-[3.6rem]">
-          Three cuts, all nine by sixteen.
+          Four cuts, all nine by sixteen.
         </h1>
         <p className="mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-muted">
-          A 16-second motion-graphics cut with a Nepali voiceover (all on-screen text stays English) and two recorded
-          walkthroughs from the live site. Built for TikTok, Instagram Reels and YouTube Shorts, free to post when you talk
-          about MediaForge.
+          A Nepali walkthrough presenting MediaForge as a video downloader for any social platform, a 16-second
+          motion-graphics cut with a Nepali voiceover, and two more recorded walkthroughs from the live site. Built for
+          TikTok, Instagram Reels and YouTube Shorts, free to post when you talk about MediaForge.
         </p>
 
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {CUTS.map((cut) => (
             <div key={cut.key}>
               <p className="text-[0.76rem] font-semibold text-accent">{cut.label}</p>
