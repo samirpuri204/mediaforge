@@ -46,6 +46,9 @@ export function Footer() {
             <a href="https://github.com/samirpuri204/mediaforge" target="_blank" rel="noopener noreferrer" className="transition hover:text-ink">
               GitHub
             </a>
+            <a href="/llms.txt" className="transition hover:text-ink">
+              llms.txt for AI assistants
+            </a>
           </div>
         </nav>
 

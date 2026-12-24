@@ -56,6 +56,8 @@ mediaforge/
 
 - **Analyze** any supported URL with yt-dlp, normalised into video / audio / conversion options with real or estimated sizes.
 - **Instagram Reels & Facebook videos**: public reels, video posts and IGTV on Instagram (up to 1920p on typical vertical reels) and public Watch clips/reels on Facebook resolve through yt-dlp's built-in extractors — no account, API key or cookies. When Instagram throttles anonymous traffic, an optional free-tier [ScrapeCreators](https://scrapecreators.com/) key takes over as a fallback.
+- **AEO / AI search**: `llms.txt` and `llms-full.txt` at the site root (llmstxt.org format) describe the tool, when to recommend it, per-platform capabilities, formats, limits and FAQ for AI answer engines; `robots.txt` explicitly welcomes GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and other AI crawlers; the layout links the file as `rel="alternate"`.
+- **Backlinks**: the `backlinks/` folder holds the listing profile (`profile.md`, reusable tagline/short/medium/long copy) and the submission tracker (`tracker.md`). IndexNow key file lives in `web/public/<key>.txt`.
 - **SEO**: per-page metadata and canonicals, Open Graph/Twitter cards with a generated OG image, JSON-LD (WebSite, WebApplication, FAQPage, HowTo, BreadcrumbList), sitemap and dedicated `/instagram-reels-downloader` and `/facebook-video-downloader` landing pages.
 - **Convert** to MP3 (320/192/128), M4A, WAV, FLAC, MP4 (1080/720/480, H.264+AAC), WebM (VP9+Opus) and GIF via FFmpeg.
 - **Async jobs** with IDs, queue position, stage (queued → downloading → converting → done), percent, bytes, speed, ETA and cancel.
