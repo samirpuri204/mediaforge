@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+shots/
+e2e/node_modules/
+e2e/package-lock.json
+mediaforge/e2e
+
+.vercel

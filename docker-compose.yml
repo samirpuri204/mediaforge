@@ -1,0 +1,31 @@
+services:
+  worker:
+    build: ./worker
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 8787
+      TMP_ROOT: /tmp/mediaforge
+    ports:
+      - "8787:8787"
+    tmpfs:
+      - /tmp:size=2g
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      WORKER_URL: http://worker:8787
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      worker:
+        condition: service_healthy
