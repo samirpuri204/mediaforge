@@ -139,10 +139,10 @@ export function nepaliVideoJsonLd(): JsonLdNode {
     "@type": "VideoObject",
     name: "MediaForge — नेपाली voiceover walkthrough (9:16)",
     description:
-      "Sixty-six-second vertical walkthrough of MediaForge narrated in Nepali: paste a public Reel link, read the real streams (1920p to audio-only), see seventeen supported platforms and open a downloader guide. Voice: ElevenLabs “Abi — Deep, Steady, Nepali Storyteller”.",
+      "Seventy-one-second vertical walkthrough of MediaForge narrated in Nepali: paste a public Reel link, read the real streams (1920p to audio-only), see seventeen supported platforms and open a downloader guide. Voice: ElevenLabs “Abi — Deep, Steady, Nepali Storyteller”.",
     thumbnailUrl: [`${SITE_URL}/promo/mediaforge-promo-voila-ne-poster.jpg`],
     uploadDate: "2026-12-24T20:57:00+05:45",
-    duration: "PT67S",
+    duration: "PT71S",
     contentUrl: `${SITE_URL}/promo/mediaforge-promo-voila-ne-9x16.mp4`,
     encodingFormat: "video/mp4",
     width: 1080,

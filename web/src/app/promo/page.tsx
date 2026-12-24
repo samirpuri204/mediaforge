@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, narratedVideoJsonLd, nepaliVideoJsonLd, videoJsonLd }
 const PATH = "/promo";
 const TITLE = "Promo videos (9:16) for TikTok and Instagram Reels";
 const DESCRIPTION =
-  "Three vertical promo cuts for MediaForge: a silent 16-second cut, a 59-second English walkthrough and a 66-second Nepali walkthrough. Free to reuse when posting about MediaForge on TikTok, Reels or Shorts.";
+  "Three vertical promo cuts for MediaForge: a 16-second cut with a Nepali voiceover, a 59-second English walkthrough and a Nepali walkthrough, all with English on-screen text. Free to reuse when posting about MediaForge on TikTok, Reels or Shorts.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -33,21 +33,22 @@ const REELS_CAPTION =
 
 const CHECKS = [
   "Upload the MP4 as-is; the safe area already leaves room for the caption and action buttons.",
-  "The narrated cut ships with its own voiceover and captions; the silent cut is for adding a trending sound in-app.",
+  "The 16-second cut and the 59-second walkthrough carry their own voiceover; the silent master of the 16-second cut is for adding a trending sound in-app.",
   "Put “mediaforge.bond” in the caption text as well as the bio link: vertical UI covers on-screen text at the bottom.",
   "Mention the limits honestly: public content only, 2.5 GB and 60 minutes per job on the hosted site.",
 ];
 
 const CUTS = [
   {
-    key: "silent",
-    label: "Silent cut",
-    title: "16 seconds, no voice",
-    video: "/promo/mediaforge-promo-9x16.mp4",
+    key: "nepali16",
+    label: "Nepali voiceover cut",
+    title: "16 seconds, Kaanchi voice",
+    video: "/promo/mediaforge-promo-9x16-ne.mp4",
     poster: "/promo/poster.jpg",
-    download: "mediaforge-promo-9x16.mp4",
-    specs: "16.2 s · 30 fps · H.264 · no audio track",
-    note: "Motion-graphics cut. Add a trending sound in TikTok or Reels.",
+    download: "mediaforge-promo-9x16-ne.mp4",
+    silent: "/promo/mediaforge-promo-9x16.mp4",
+    specs: "16.2 s · 30 fps · H.264 + AAC (Nepali voiceover) · all on-screen text in English",
+    note: "Motion-graphics cut with a Nepali voiceover by ElevenLabs voice “Kaanchi — Expressive, Real & Emotional” (eleven_v4). Nothing inside the video is translated — the voice is Nepali, the text stays English.",
     beats: [
       "0.0s — “Every link, refined into the file you need.” A link types itself into the studio bar.",
       "2.7s — Analyze: the real stream table for a 73-second Reel, 1920p down to audio-only.",
@@ -78,19 +79,19 @@ const CUTS = [
   {
     key: "nepali",
     label: "Nepali narrated cut",
-    title: "66 seconds, नेपाली voiceover",
+    title: "71 seconds, नेपाली voiceover",
     video: "/promo/mediaforge-promo-voila-ne-9x16.mp4",
     poster: "/promo/mediaforge-promo-voila-ne-poster.jpg",
     download: "mediaforge-promo-voila-ne-9x16.mp4",
-    specs: "66.7 s · 1080×1920 · 30 fps · H.264 + AAC (Nepali voiceover) · English captions",
+    specs: "71.4 s · 1080×1920 · 30 fps · H.264 + AAC (Nepali voiceover) · English captions",
     note: "Same live-site recording, narrated in Nepali with the ElevenLabs voice “Abi — Deep, Steady, Nepali Storyteller” (eleven_v4). Slides are Nepali; the burned-in captions stay English.",
     beats: [
       "0.6s — Title card: मिडियाफोर्ज — “लिंक पेस्ट। फर्म्याट छान। सकियो।”",
       "8.2s — Homepage hero and studio bar, then the supported-platforms list.",
-      "22.0s — Clicks the “Instagram Reel (1920p)” sample: the live analyze returns 1920p / 1280p / 960p / 640p plus audio.",
-      "33.3s — Supported platforms: seventeen sites, one studio.",
-      "43.4s — YouTube guide page: steps, limits and answers.",
-      "54.2s — End card: mediaforge.bond — “निःशुल्क। साइनअप छैन। वाटरमार्क छैन।”",
+      "22.2s — Clicks the “Instagram Reel (1920p)” sample: the live analyze returns 1920p / 1280p / 960p / 640p plus audio.",
+      "36.1s — Supported platforms: seventeen sites, one studio.",
+      "46.3s — YouTube guide page: steps, limits and answers.",
+      "58.8s — End card: mediaforge.bond — “निःशुल्क। साइनअप छैन। वाटरमार्क छैन।”",
     ],
   },
 ];
@@ -129,9 +130,9 @@ export default function PromoPage() {
           Three cuts, all nine by sixteen.
         </h1>
         <p className="mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-muted">
-          A silent 16-second cut for adding a trending sound, a 59-second English walkthrough and a 66-second Nepali walkthrough,
-          all recorded on the live site. Built for TikTok, Instagram Reels and YouTube Shorts, free to post when you talk about
-          MediaForge.
+          A 16-second motion-graphics cut with a Nepali voiceover (all on-screen text stays English) and two recorded
+          walkthroughs from the live site. Built for TikTok, Instagram Reels and YouTube Shorts, free to post when you talk
+          about MediaForge.
         </p>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
@@ -161,6 +162,15 @@ export default function PromoPage() {
               >
                 Download MP4 (1080×1920)
               </a>
+              {"silent" in cut && cut.silent ? (
+                <a
+                  href={cut.silent}
+                  download={cut.silent.split("/").pop()}
+                  className="focus-ring ml-3 text-[0.82rem] font-medium text-muted underline decoration-line-strong underline-offset-2 transition hover:text-ink"
+                >
+                  Silent master (no audio)
+                </a>
+              ) : null}
               <p className="mt-3 text-[0.78rem] leading-relaxed text-faint">{cut.specs}</p>
               <p className="mt-1 text-[0.82rem] leading-relaxed text-muted">{cut.note}</p>
             </div>

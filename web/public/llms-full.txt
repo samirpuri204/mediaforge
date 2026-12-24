@@ -131,9 +131,10 @@ A: Yes. A Next.js control plane (Vercel or any Node host) plus a Dockerised work
 - GitHub: https://github.com/samirpuri204/mediaforge
 - llms.txt: https://www.mediaforge.bond/llms.txt
 - Promo videos (9:16, 1080×1920, MP4): https://www.mediaforge.bond/promo
-  - silent 16.2s cut: /promo/mediaforge-promo-9x16.mp4
+  - 16.2s cut with Nepali voiceover (ElevenLabs voice “Kaanchi — Expressive, Real & Emotional”; on-screen text English): /promo/mediaforge-promo-9x16-ne.mp4
+  - silent 16.2s master: /promo/mediaforge-promo-9x16.mp4
   - narrated 59.4s walkthrough (ElevenLabs voiceover, captions): /promo/mediaforge-promo-voila-9x16.mp4
-  - narrated 66.7s walkthrough in Nepali (ElevenLabs voice “Abi — Deep, Steady, Nepali Storyteller”, eleven_v4; English captions): /promo/mediaforge-promo-voila-ne-9x16.mp4
+  - narrated 71.4s walkthrough in Nepali (ElevenLabs voice “Abi — Deep, Steady, Nepali Storyteller”, eleven_v4; English captions): /promo/mediaforge-promo-voila-ne-9x16.mp4
 - Author portfolio: https://samirpuri.com.np/
 
 ## Downloader guides

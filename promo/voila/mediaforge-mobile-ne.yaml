@@ -8,14 +8,14 @@
   subtitle: "लिंक पेस्ट। फर्म्याट छान। सकियो।"
   accent: "#1F4BFF"
   narration: "मिडियाफोर्ज। लिंक पेस्ट गर्नुहोस्, फर्म्याट छान्नुहोस्, सकियो।"
-  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg1.mp3
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg1.mp3
   ms: 6600
 
 - action: goto
   url: https://www.mediaforge.bond/
   caption: "Every link, refined"
   narration: "कुनै पनि सार्वजनिक लिंक पेस्ट गर्नुहोस्। मिडियाफोर्जले पेजले दिने साँचो स्ट्रिम देखाउँछ: रिजोल्युसन, कोडेक, साइज।"
-  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg2.mp3
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg2.mp3
 - action: hover
   selector: "h1"
 - action: wait
@@ -30,7 +30,7 @@
   selector: "button:has-text('Instagram Reel')"
   caption: "Real streams, not guesses"
   narration: "यो रिल हेर्नुहोस्। फुल एचडी भिडियो, अडियो मात्र, वा एमपी थ्री — प्रत्येकको साँचो साइज सहित। एउटा छान्नुहोस्, बाँकी FFmpeg ले गर्छ।"
-  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg3.mp3
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg3.mp3
 - action: wait
   ms: 7600
 
@@ -38,7 +38,7 @@
   selector: "#platforms"
   caption: "Seventeen sites, one studio"
   narration: "इन्स्टाग्राम, फेसबुक, युट्युब, टिकटक, साउन्डक्लाउड र अरू बाह्र। साइनअप छैन, वाटरमार्क छैन।"
-  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg4.mp3
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg4.mp3
 - action: wait
   ms: 6800
 
@@ -46,7 +46,7 @@
   url: https://www.mediaforge.bond/youtube-video-downloader
   caption: "A guide for every platform"
   narration: "हरेक प्लेटफर्मको आफ्नै गाइड छ — चरण, सीमा र जवाफ, पेस्ट गर्नु अघि नै।"
-  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg5.mp3
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg5.mp3
 - action: scroll
   y: 760
   ms: 1200
@@ -58,5 +58,5 @@
   subtitle: "निःशुल्क। साइनअप छैन। वाटरमार्क छैन।"
   accent: "#2ED3C6"
   narration: "सित्तैं, छिटो, र सीमाबारे इमानदार। अर्को फाइल एक पेस्ट टाढा: मिडियाफोर्ज डट बोन्ड।"
-  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg6.mp3
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio-ne/seg6.mp3
   ms: 9600
