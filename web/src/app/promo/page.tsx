@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/structured-data";
-import { breadcrumbJsonLd, narratedVideoJsonLd, videoJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, narratedVideoJsonLd, nepaliVideoJsonLd, videoJsonLd } from "@/lib/seo";
 
 const PATH = "/promo";
 const TITLE = "Promo videos (9:16) for TikTok and Instagram Reels";
 const DESCRIPTION =
-  "Two vertical promo cuts for MediaForge: a silent 16-second cut and a 59-second narrated walkthrough with captions. Free to reuse when posting about MediaForge on TikTok, Reels or Shorts.";
+  "Three vertical promo cuts for MediaForge: a silent 16-second cut, a 59-second English walkthrough and a 66-second Nepali walkthrough. Free to reuse when posting about MediaForge on TikTok, Reels or Shorts.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -75,6 +75,24 @@ const CUTS = [
       "49.4s — End card: mediaforge.bond — “Free. No signup. No watermark.”",
     ],
   },
+  {
+    key: "nepali",
+    label: "Nepali narrated cut",
+    title: "66 seconds, नेपाली voiceover",
+    video: "/promo/mediaforge-promo-voila-ne-9x16.mp4",
+    poster: "/promo/mediaforge-promo-voila-ne-poster.jpg",
+    download: "mediaforge-promo-voila-ne-9x16.mp4",
+    specs: "66.7 s · 1080×1920 · 30 fps · H.264 + AAC (Nepali voiceover) · English captions",
+    note: "Same live-site recording, narrated in Nepali with the ElevenLabs voice “Abi — Deep, Steady, Nepali Storyteller” (eleven_v4). Slides are Nepali; the burned-in captions stay English.",
+    beats: [
+      "0.6s — Title card: मिडियाफोर्ज — “लिंक पेस्ट। फर्म्याट छान। सकियो।”",
+      "8.2s — Homepage hero and studio bar, then the supported-platforms list.",
+      "22.0s — Clicks the “Instagram Reel (1920p)” sample: the live analyze returns 1920p / 1280p / 960p / 640p plus audio.",
+      "33.3s — Supported platforms: seventeen sites, one studio.",
+      "43.4s — YouTube guide page: steps, limits and answers.",
+      "54.2s — End card: mediaforge.bond — “निःशुल्क। साइनअप छैन। वाटरमार्क छैन।”",
+    ],
+  },
 ];
 
 export default function PromoPage() {
@@ -89,6 +107,7 @@ export default function PromoPage() {
 
       <JsonLd data={videoJsonLd()} />
       <JsonLd data={narratedVideoJsonLd()} />
+      <JsonLd data={nepaliVideoJsonLd()} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -107,14 +126,15 @@ export default function PromoPage() {
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 sm:px-8 sm:py-20">
         <p className="text-[0.84rem] font-semibold text-accent">Promo films · 9:16</p>
         <h1 className="mt-2 max-w-3xl text-balance font-serif text-[2.6rem] font-normal leading-[1] tracking-[-0.02em] sm:text-[3.6rem]">
-          Two cuts, both nine by sixteen.
+          Three cuts, all nine by sixteen.
         </h1>
         <p className="mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-muted">
-          A silent 16-second cut for adding a trending sound, and a 59-second narrated walkthrough recorded on the live site. Both are
-          built for TikTok, Instagram Reels and YouTube Shorts and are free to post when you talk about MediaForge.
+          A silent 16-second cut for adding a trending sound, a 59-second English walkthrough and a 66-second Nepali walkthrough,
+          all recorded on the live site. Built for TikTok, Instagram Reels and YouTube Shorts, free to post when you talk about
+          MediaForge.
         </p>
 
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:gap-14">
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {CUTS.map((cut) => (
             <div key={cut.key}>
               <p className="text-[0.76rem] font-semibold text-accent">{cut.label}</p>
