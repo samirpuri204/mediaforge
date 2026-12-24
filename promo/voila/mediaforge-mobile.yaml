@@ -1,0 +1,61 @@
+# MediaForge — 9:16 promo recorded with voila (mobile preset)
+# Voiceover: ElevenLabs "George" (eleven_multilingual_v2), one clip per step.
+# Sync the narration text with promo/voila/audio/segN.mp3 if you regenerate.
+
+- action: slide
+  title: "MediaForge"
+  subtitle: "Paste a link. Pick a format. Done."
+  accent: "#1F4BFF"
+  narration: "MediaForge. Paste a link, pick a format, done."
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg1.mp3
+  ms: 4200
+
+- action: goto
+  url: https://www.mediaforge.bond/
+  caption: "Every link, refined"
+  narration: "Every public link, read properly. MediaForge shows the real streams a page serves: resolutions, codecs, and sizes, before anything downloads."
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg2.mp3
+- action: hover
+  selector: "h1"
+- action: wait
+  ms: 3200
+- action: scroll_to
+  selector: "#studio"
+  ms: 1000
+- action: wait
+  ms: 1800
+
+- action: click
+  selector: "button:has-text('Instagram Reel')"
+  caption: "Real streams, not guesses"
+  narration: "Take this Reel. Up to 1920p video, audio only, or MP3, each with its true size. Pick one, and FFmpeg handles the rest."
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg3.mp3
+- action: wait
+  ms: 7500
+
+- action: scroll_to
+  selector: "#platforms"
+  caption: "Seventeen sites, one studio"
+  narration: "Instagram, Facebook, YouTube, TikTok, SoundCloud, and twelve more. No signup, no watermark, no cookies."
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg4.mp3
+- action: wait
+  ms: 5200
+
+- action: goto
+  url: https://www.mediaforge.bond/youtube-video-downloader
+  caption: "A guide for every platform"
+  narration: "Each platform has its own guide, with steps, limits, and answers, so you know what works before you paste."
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg5.mp3
+- action: scroll
+  y: 760
+  ms: 1200
+- action: wait
+  ms: 3000
+
+- action: slide
+  title: "mediaforge.bond"
+  subtitle: "Free. No signup. No watermark."
+  accent: "#2ED3C6"
+  narration: "Free, fast, and honest about limits. Your next file is one paste away, at mediaforge dot bond."
+  audio: /Users/samir/Documents/mediaforge/promo/voila/audio/seg6.mp3
+  ms: 7000

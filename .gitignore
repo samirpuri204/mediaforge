@@ -16,3 +16,5 @@ mediaforge/e2e
 promo/preview/
 promo/poster.png
 promo/node_modules
+
+promo/voila/run*/

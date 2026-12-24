@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/structured-data";
-import { breadcrumbJsonLd, videoJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, narratedVideoJsonLd, videoJsonLd } from "@/lib/seo";
 
 const PATH = "/promo";
-const VIDEO = "/promo/mediaforge-promo-9x16.mp4";
-const POSTER = "/promo/poster.jpg";
-const TITLE = "Promo video (9:16) for TikTok and Instagram Reels";
+const TITLE = "Promo videos (9:16) for TikTok and Instagram Reels";
 const DESCRIPTION =
-  "The MediaForge promo film in vertical 1080×1920: paste a link, read the real streams, download. Free to reuse when posting about MediaForge on TikTok, Reels or Shorts.";
+  "Two vertical promo cuts for MediaForge: a silent 16-second cut and a 59-second narrated walkthrough with captions. Free to reuse when posting about MediaForge on TikTok, Reels or Shorts.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,7 +20,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "MediaForge promo video" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "MediaForge promo videos" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
 };
@@ -31,15 +29,52 @@ const TIKTOK_CAPTION =
   "Paste a link. Pick a format. Done. Free video downloader for Instagram Reels, Facebook, YouTube and 14 more. No signup, no watermark. mediaforge.bond #tools #instagramreels #videodownloader";
 
 const REELS_CAPTION =
-  "Stop screenshotting screen recordings of Reels. Paste the link, pick the real 1920p stream, save MP4 or MP3. Free, no signup, no watermark — 17 platforms including Instagram, Facebook, YouTube and TikTok. Link in bio → mediaforge.bond";
+  "Stop screen-recording Reels. Paste the link, pick the real 1920p stream, save MP4 or MP3. Free, no signup, no watermark — 17 platforms including Instagram, Facebook, YouTube and TikTok. Link in bio → mediaforge.bond";
 
-const SHOT_LIST = [
-  "0.0s — Hook: “Every link, refined into the file you need.” A link types itself into the studio bar.",
-  "2.7s — Analyze: the real stream table for a 73-second Reel, 1920p down to audio-only.",
-  "5.9s — Progress: yt-dlp fetches, FFmpeg converts to MP3, done.",
-  "8.9s — Seventeen platforms, one studio.",
-  "11.7s — One link in, MP4 or MP3 out.",
-  "13.9s — Call to action: mediaforge.bond.",
+const CHECKS = [
+  "Upload the MP4 as-is; the safe area already leaves room for the caption and action buttons.",
+  "The narrated cut ships with its own voiceover and captions; the silent cut is for adding a trending sound in-app.",
+  "Put “mediaforge.bond” in the caption text as well as the bio link: vertical UI covers on-screen text at the bottom.",
+  "Mention the limits honestly: public content only, 2.5 GB and 60 minutes per job on the hosted site.",
+];
+
+const CUTS = [
+  {
+    key: "silent",
+    label: "Silent cut",
+    title: "16 seconds, no voice",
+    video: "/promo/mediaforge-promo-9x16.mp4",
+    poster: "/promo/poster.jpg",
+    download: "mediaforge-promo-9x16.mp4",
+    specs: "16.2 s · 30 fps · H.264 · no audio track",
+    note: "Motion-graphics cut. Add a trending sound in TikTok or Reels.",
+    beats: [
+      "0.0s — “Every link, refined into the file you need.” A link types itself into the studio bar.",
+      "2.7s — Analyze: the real stream table for a 73-second Reel, 1920p down to audio-only.",
+      "5.9s — yt-dlp fetches, FFmpeg converts to MP3, done.",
+      "8.9s — Seventeen platforms, one studio.",
+      "11.7s — One link in, MP4 or MP3 out.",
+      "13.9s — Call to action: mediaforge.bond.",
+    ],
+  },
+  {
+    key: "narrated",
+    label: "Narrated cut",
+    title: "59 seconds, real site recording",
+    video: "/promo/mediaforge-promo-voila-9x16.mp4",
+    poster: "/promo/mediaforge-promo-voila-poster.jpg",
+    download: "mediaforge-promo-voila-9x16.mp4",
+    specs: "59.4 s · 1080×1920 · 30 fps · H.264 + AAC voiceover · burned-in captions",
+    note: "Recorded on the live site with voila (mobile viewport), narrated with the ElevenLabs CLI, captions paced to the voice.",
+    beats: [
+      "0.0s — Title card: MediaForge — “Paste a link. Pick a format. Done.”",
+      "5.8s — Homepage hero and studio bar, then the supported-platforms list.",
+      "19.6s — Clicks the “Instagram Reel (1920p)” sample: the live analyze returns 1920p / 1280p / 960p / 640p plus audio.",
+      "30.8s — Supported platforms: seventeen sites, one studio.",
+      "39.2s — YouTube guide page: steps, limits and answers.",
+      "49.4s — End card: mediaforge.bond — “Free. No signup. No watermark.”",
+    ],
+  },
 ];
 
 export default function PromoPage() {
@@ -53,6 +88,7 @@ export default function PromoPage() {
       <div className="grain" aria-hidden="true" />
 
       <JsonLd data={videoJsonLd()} />
+      <JsonLd data={narratedVideoJsonLd()} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -69,83 +105,98 @@ export default function PromoPage() {
       />
 
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 sm:px-8 sm:py-20">
-        <p className="text-[0.84rem] font-semibold text-accent">Promo film · 9:16</p>
+        <p className="text-[0.84rem] font-semibold text-accent">Promo films · 9:16</p>
         <h1 className="mt-2 max-w-3xl text-balance font-serif text-[2.6rem] font-normal leading-[1] tracking-[-0.02em] sm:text-[3.6rem]">
-          Sixteen seconds, nine by sixteen.
+          Two cuts, both nine by sixteen.
         </h1>
-        <p className="mt-5 max-w-xl text-[0.98rem] leading-relaxed text-muted">
-          The MediaForge promo built for TikTok, Instagram Reels and YouTube Shorts. Mute is fine — add a trending sound in the app. The
-          file is yours to post when you talk about MediaForge.
+        <p className="mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-muted">
+          A silent 16-second cut for adding a trending sound, and a 59-second narrated walkthrough recorded on the live site. Both are
+          built for TikTok, Instagram Reels and YouTube Shorts and are free to post when you talk about MediaForge.
         </p>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-16">
-          <div>
-            <div className="overflow-hidden rounded-[1.6rem] border border-line bg-card">
-              <video
-                className="block aspect-[9/16] w-full"
-                src={VIDEO}
-                poster={POSTER}
-                controls
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                width={1080}
-                height={1920}
-                aria-label="MediaForge promo video, vertical 9:16"
-              />
-            </div>
-            <a
-              href={VIDEO}
-              download="mediaforge-promo-9x16.mp4"
-              className="focus-ring mt-4 inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-[0.86rem] font-semibold text-bg transition hover:opacity-90"
-            >
-              Download MP4 (1080×1920)
-            </a>
-            <p className="mt-3 text-[0.78rem] leading-relaxed text-faint">
-              16.2 s · 30 fps · H.264 · yuv420p · no audio track · poster:{" "}
-              <a href={POSTER} className="underline decoration-line-strong underline-offset-2 hover:text-ink">
-                poster.jpg
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:gap-14">
+          {CUTS.map((cut) => (
+            <div key={cut.key}>
+              <p className="text-[0.76rem] font-semibold text-accent">{cut.label}</p>
+              <h2 className="mt-1 text-[1.3rem] font-normal tracking-[-0.01em]">{cut.title}</h2>
+              <div className="mt-4 overflow-hidden rounded-[1.6rem] border border-line bg-card">
+                <video
+                  className="block aspect-[9/16] w-full"
+                  src={cut.video}
+                  poster={cut.poster}
+                  controls
+                  muted={cut.key === "silent"}
+                  loop
+                  playsInline
+                  preload="metadata"
+                  width={1080}
+                  height={1920}
+                  aria-label={`${cut.label} — ${cut.title}`}
+                />
+              </div>
+              <a
+                href={cut.video}
+                download={cut.download}
+                className="focus-ring mt-4 inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-[0.86rem] font-semibold text-bg transition hover:opacity-90"
+              >
+                Download MP4 (1080×1920)
               </a>
+              <p className="mt-3 text-[0.78rem] leading-relaxed text-faint">{cut.specs}</p>
+              <p className="mt-1 text-[0.82rem] leading-relaxed text-muted">{cut.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <section>
+            <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em]">Captions, ready to paste</h2>
+            <p className="mt-1 text-[0.86rem] text-muted">Work for either cut. Swap “link in bio” for the link sticker where the platform allows it.</p>
+            <div className="mt-4 rounded-2xl border border-line bg-card p-5">
+              <p className="text-[0.76rem] font-semibold text-accent">TikTok</p>
+              <p className="mt-2 text-[0.92rem] leading-relaxed text-ink">{TIKTOK_CAPTION}</p>
+            </div>
+            <div className="mt-3 rounded-2xl border border-line bg-card p-5">
+              <p className="text-[0.76rem] font-semibold text-accent">Instagram Reels</p>
+              <p className="mt-2 text-[0.92rem] leading-relaxed text-ink">{REELS_CAPTION}</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em]">Posting checklist</h2>
+            <ul className="mt-3 flex flex-col gap-2 text-[0.9rem] leading-relaxed text-muted">
+              {CHECKS.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[0.8rem] leading-relaxed text-faint">
+              Source: the narrated cut is reproducible from{" "}
+              <code className="rounded bg-card px-1.5 py-0.5 text-[0.76rem] text-ink">promo/voila/mediaforge-mobile.yaml</code> with{" "}
+              <a
+                href="https://github.com/halleylabs/voila"
+                className="underline decoration-line-strong underline-offset-2 hover:text-ink"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                voila
+              </a>
+              ; the recipe is embedded inside the MP4.
             </p>
-          </div>
+          </section>
+        </div>
 
-          <div className="flex flex-col gap-10">
-            <section>
-              <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em]">Captions, ready to paste</h2>
-              <p className="mt-1 text-[0.86rem] text-muted">Swap “link in bio” for the link sticker where the platform allows it.</p>
-
-              <div className="mt-4 rounded-2xl border border-line bg-card p-5">
-                <p className="text-[0.76rem] font-semibold text-accent">TikTok</p>
-                <p className="mt-2 text-[0.92rem] leading-relaxed text-ink">{TIKTOK_CAPTION}</p>
-              </div>
-              <div className="mt-3 rounded-2xl border border-line bg-card p-5">
-                <p className="text-[0.76rem] font-semibold text-accent">Instagram Reels</p>
-                <p className="mt-2 text-[0.92rem] leading-relaxed text-ink">{REELS_CAPTION}</p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em]">Posting checklist</h2>
-              <ul className="mt-3 flex flex-col gap-2 text-[0.9rem] leading-relaxed text-muted">
-                <li>Upload the MP4 as-is; the safe area already leaves room for the caption and action buttons.</li>
-                <li>Add a trending sound in TikTok or Reels — the file ships silent on purpose, so nothing is licensed on your behalf.</li>
-                <li>Put “mediaforge.bond” in the caption text as well as the bio link: vertical UI covers on-screen text at the bottom.</li>
-                <li>Mention the limits honestly: public content only, 2.5 GB and 60 minutes per job on the hosted site.</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em]">What happens on screen</h2>
+        <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          {CUTS.map((cut) => (
+            <section key={cut.key}>
+              <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em]">What happens on screen — {cut.label.toLowerCase()}</h2>
               <ol className="mt-3 flex flex-col gap-2 text-[0.86rem] leading-relaxed text-muted">
-                {SHOT_LIST.map((line) => (
+                {cut.beats.map((line) => (
                   <li key={line} className="border-b border-line pb-2 last:border-b-0 last:pb-0">
                     {line}
                   </li>
                 ))}
               </ol>
             </section>
-          </div>
+          ))}
         </div>
       </main>
       <Footer />

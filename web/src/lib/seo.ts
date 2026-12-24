@@ -111,3 +111,24 @@ export function videoJsonLd(): JsonLdNode {
     publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
   };
 }
+
+export function narratedVideoJsonLd(): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: "MediaForge — narrated walkthrough (9:16)",
+    description:
+      "Sixty-second vertical walkthrough of MediaForge: paste a Reel link, read the real stream table (1920p to audio-only), browse seventeen supported platforms, and open a downloader guide. Voiceover by ElevenLabs, captions burned in, recorded with voila.",
+    thumbnailUrl: [`${SITE_URL}/promo/mediaforge-promo-voila-poster.jpg`],
+    uploadDate: "2026-12-24T20:25:00+05:45",
+    duration: "PT59S",
+    contentUrl: `${SITE_URL}/promo/mediaforge-promo-voila-9x16.mp4`,
+    encodingFormat: "video/mp4",
+    width: 1080,
+    height: 1920,
+    inLanguage: "en",
+    isFamilyFriendly: true,
+    author: { "@type": "Person", name: "Samir Puri", url: "https://samirpuri.com.np/" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+  };
+}

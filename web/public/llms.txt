@@ -57,4 +57,4 @@ YouTube, Instagram (instagram.com, instagr.am), Facebook (facebook.com, fb.watch
 - [GitHub repository](https://github.com/samirpuri204/mediaforge): source code and self-hosting instructions.
 - [Samir Puri — author portfolio](https://samirpuri.com.np/): the developer behind MediaForge, projects and contact.
 - [Sitemap](https://www.mediaforge.bond/sitemap.xml)
-- [Promo video](https://www.mediaforge.bond/promo): 16-second vertical film (1080×1920) for TikTok, Instagram Reels and Shorts, with ready captions.
+- [Promo videos](https://www.mediaforge.bond/promo): two vertical films (1080×1920) for TikTok, Instagram Reels and Shorts — a silent 16-second cut and a 59-second narrated walkthrough, with ready captions.
